@@ -96,11 +96,18 @@ dns:
 hosts:
   localhost: 127.0.0.1
 proxies:
-  - name: 🇹🇼 台湾01-1.0x |移联|家宽|XHTTP
-    type: vless
-    server: cdn-tw-game-server.cococogame.top
+  - name: 🇹🇼 VIP²台湾01-1.0x |移联|家宽Ⅱ
+    type: anytls
+    server: oneman-tw01.kuyau.top
     port: 443
-    uuid: 66b39225-7f69-434d-8767-66a870e5d2c3
+    password: a0d8cd54-0410-4ddb-a850-06866b78ee68
+    udp: true
+    sni: oneman-tw01.kuyau.top
+  - name: 🇹🇼 VIP¹台湾01-1.0x |移联|家宽|XHTTP
+    type: vless
+    server: dash-tw-ts02.cqiqiqi.top
+    port: 443
+    uuid: a0d8cd54-0410-4ddb-a850-06866b78ee68
     alterId: 0
     cipher: auto
     udp: true
@@ -108,66 +115,147 @@ proxies:
     encryption: none
     tls: true
     skip-cert-verify: false
-    servername: download-porter.hoyoverse.com
+    servername: swdist.apple.com
     reality-opts:
-      public-key: JOqG3XQ-_s0dL0LzzW4WwZg7aUwzUVodEo3qQ6521FE
-      short-id: fccf3fc65ab6ebb0
-    client-fingerprint: firefox
+      public-key: vc7QnMfKSbSytUu7N6uCUO1aKRZCaYeeXOngnNkvXlo
+      short-id: ecbc504f85778c
+    client-fingerprint: safari
     network: xhttp
     xhttp-opts:
       path: /assets/r8k2/
       host: download-porter.hoyoverse.com
       mode: auto
-  - name: 🇹🇼 台湾02-1.0x |移联|家宽
+  - name: 🇹🇼 台湾04-1.0x |移联|家宽
     type: tuic
-    server: match-api.dafkkk.com
+    server: darned.xuyuuuuan.top
     port: 443
     udp: true
-    uuid: 66b39225-7f69-434d-8767-66a870e5d2c3
-    password: 66b39225-7f69-434d-8767-66a870e5d2c3
+    uuid: a0d8cd54-0410-4ddb-a850-06866b78ee68
+    password: a0d8cd54-0410-4ddb-a850-06866b78ee68
     skip-cert-verify: false
-    sni: match-api.dafkkk.com
+    sni: darned.xuyuuuuan.top
     alpn:
       - h3
     congestion-controller: bbr
     udp-relay-mode: native
-  - name: 🇹🇼 台湾03-1.0x |移联|家宽|XHTTP
-    type: vless
+  - name: 🇹🇼 VIP³台湾02-1.0x |移联|家宽
+    type: tuic
+    server: cdn-tw-game-server.cococogame.top
+    port: 8443
+    udp: true
+    uuid: a0d8cd54-0410-4ddb-a850-06866b78ee68
+    password: a0d8cd54-0410-4ddb-a850-06866b78ee68
+    skip-cert-verify: false
+    sni: cdn-tw-game-server.cococogame.top
+    alpn:
+      - h3
+    congestion-controller: bbr
+    udp-relay-mode: native
+  - name: 🇹🇼 台湾03-1.0x |移联|家宽
+    type: tuic
     server: cdn-tw-game-server.cococonh.top
+    port: 8443
+    udp: true
+    uuid: a0d8cd54-0410-4ddb-a850-06866b78ee68
+    password: a0d8cd54-0410-4ddb-a850-06866b78ee68
+    skip-cert-verify: false
+    sni: cdn-tw-game-server.cococonh.top
+    alpn:
+      - h3
+    congestion-controller: bbr
+    udp-relay-mode: native
+  - name: 🇹🇼 VIP²台湾04-2.0x |AWS|静态Ⅰ
+    type: tuic
+    server: cdn-jp-lal-03.behindkkk.top
     port: 443
-    uuid: 66b39225-7f69-434d-8767-66a870e5d2c3
+    udp: true
+    uuid: a0d8cd54-0410-4ddb-a850-06866b78ee68
+    password: a0d8cd54-0410-4ddb-a850-06866b78ee68
+    skip-cert-verify: false
+    sni: cdn-jp-lal-03.behindkkk.top
+    alpn:
+      - h3
+    congestion-controller: bbr
+    udp-relay-mode: native
+  - name: 🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅱ
+    type: vless
+    server: cdn-hk-ali-005.blannn.top
+    port: 443
+    uuid: a0d8cd54-0410-4ddb-a850-06866b78ee68
     alterId: 0
     cipher: auto
     udp: true
-    flow: null
+    flow: xtls-rprx-vision
     encryption: none
     tls: true
     skip-cert-verify: false
     servername: updates.cdn-apple.com
     reality-opts:
-      public-key: vW2JZ3iYaqAqGw-bG98WQRjYu39QZXlAm_PGf2_6qiA
-      short-id: 2a56c787d840
+      public-key: x0rlcAsBO1vYbas8_kOzuRMty0iufABpc0TgfjYY8GY
+      short-id: 346547bedf7c17
+    client-fingerprint: ios
+    network: tcp
+  - name: 🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅲ-Ⅲ
+    type: vless
+    server: up-ali-46.dttwdd.top
+    port: 443
+    uuid: a0d8cd54-0410-4ddb-a850-06866b78ee68
+    alterId: 0
+    cipher: auto
+    udp: true
+    flow: xtls-rprx-vision
+    encryption: none
+    tls: true
+    skip-cert-verify: false
+    servername: swdist.apple.com
+    reality-opts:
+      public-key: 2uYPLy0IumvalxOQLjmB-M95eSUNQzsOhjni89R1O2I
+      short-id: c5e9c199be9e
     client-fingerprint: safari
-    network: xhttp
-    xhttp-opts:
-      path: /assets/r8k2/
-      host: updates.cdn-apple.com
-      mode: auto
+    network: tcp
+  - name: 🇹🇼 VIP³台湾05-18x |三网·优化|静态
+    type: anytls
+    server: cdn-game-hk-api.plmplm.org
+    port: 443
+    password: a0d8cd54-0410-4ddb-a850-06866b78ee68
+    udp: true
+    sni: cdn-game-hk-api.plmplm.org
+  - name: 🇹🇼 VIP¹台湾06-15x |透传
+    type: ss
+    server: dn.yhjust.top
+    port: 34005
+    cipher: aes-128-gcm
+    password: a0d8cd54-0410-4ddb-a850-06866b78ee68
+    udp: true
 proxy-groups:
   - name: 海外集中
     type: select
     proxies:
       - 自动选择
       - 故障转移
-      - 🇹🇼 台湾01-1.0x |移联|家宽|XHTTP
-      - 🇹🇼 台湾02-1.0x |移联|家宽
-      - 🇹🇼 台湾03-1.0x |移联|家宽|XHTTP
+      - 🇹🇼 VIP²台湾01-1.0x |移联|家宽Ⅱ
+      - 🇹🇼 VIP¹台湾01-1.0x |移联|家宽|XHTTP
+      - 🇹🇼 台湾04-1.0x |移联|家宽
+      - 🇹🇼 VIP³台湾02-1.0x |移联|家宽
+      - 🇹🇼 台湾03-1.0x |移联|家宽
+      - 🇹🇼 VIP²台湾04-2.0x |AWS|静态Ⅰ
+      - 🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅱ
+      - 🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅲ-Ⅲ
+      - 🇹🇼 VIP³台湾05-18x |三网·优化|静态
+      - 🇹🇼 VIP¹台湾06-15x |透传
   - name: 自动选择
     type: url-test
     proxies:
-      - 🇹🇼 台湾01-1.0x |移联|家宽|XHTTP
-      - 🇹🇼 台湾02-1.0x |移联|家宽
-      - 🇹🇼 台湾03-1.0x |移联|家宽|XHTTP
+      - 🇹🇼 VIP²台湾01-1.0x |移联|家宽Ⅱ
+      - 🇹🇼 VIP¹台湾01-1.0x |移联|家宽|XHTTP
+      - 🇹🇼 台湾04-1.0x |移联|家宽
+      - 🇹🇼 VIP³台湾02-1.0x |移联|家宽
+      - 🇹🇼 台湾03-1.0x |移联|家宽
+      - 🇹🇼 VIP²台湾04-2.0x |AWS|静态Ⅰ
+      - 🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅱ
+      - 🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅲ-Ⅲ
+      - 🇹🇼 VIP³台湾05-18x |三网·优化|静态
+      - 🇹🇼 VIP¹台湾06-15x |透传
     url: https://www.gstatic.com/generate_204
     interval: 600
     timeout: 5000
@@ -176,9 +264,16 @@ proxy-groups:
   - name: 故障转移
     type: fallback
     proxies:
-      - 🇹🇼 台湾01-1.0x |移联|家宽|XHTTP
-      - 🇹🇼 台湾02-1.0x |移联|家宽
-      - 🇹🇼 台湾03-1.0x |移联|家宽|XHTTP
+      - 🇹🇼 VIP²台湾01-1.0x |移联|家宽Ⅱ
+      - 🇹🇼 VIP¹台湾01-1.0x |移联|家宽|XHTTP
+      - 🇹🇼 台湾04-1.0x |移联|家宽
+      - 🇹🇼 VIP³台湾02-1.0x |移联|家宽
+      - 🇹🇼 台湾03-1.0x |移联|家宽
+      - 🇹🇼 VIP²台湾04-2.0x |AWS|静态Ⅰ
+      - 🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅱ
+      - 🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅲ-Ⅲ
+      - 🇹🇼 VIP³台湾05-18x |三网·优化|静态
+      - 🇹🇼 VIP¹台湾06-15x |透传
     url: https://www.gstatic.com/generate_204
     interval: 300
     timeout: 5000
@@ -187,96 +282,187 @@ proxy-groups:
     type: select
     proxies:
       - 海外集中
-      - 🇹🇼 台湾01-1.0x |移联|家宽|XHTTP
-      - 🇹🇼 台湾02-1.0x |移联|家宽
-      - 🇹🇼 台湾03-1.0x |移联|家宽|XHTTP
+      - 🇹🇼 VIP²台湾01-1.0x |移联|家宽Ⅱ
+      - 🇹🇼 VIP¹台湾01-1.0x |移联|家宽|XHTTP
+      - 🇹🇼 台湾04-1.0x |移联|家宽
+      - 🇹🇼 VIP³台湾02-1.0x |移联|家宽
+      - 🇹🇼 台湾03-1.0x |移联|家宽
+      - 🇹🇼 VIP²台湾04-2.0x |AWS|静态Ⅰ
+      - 🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅱ
+      - 🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅲ-Ⅲ
+      - 🇹🇼 VIP³台湾05-18x |三网·优化|静态
+      - 🇹🇼 VIP¹台湾06-15x |透传
   - name: AI
     type: select
     proxies:
       - 海外集中
-      - 🇹🇼 台湾01-1.0x |移联|家宽|XHTTP
-      - 🇹🇼 台湾02-1.0x |移联|家宽
-      - 🇹🇼 台湾03-1.0x |移联|家宽|XHTTP
+      - 🇹🇼 VIP²台湾01-1.0x |移联|家宽Ⅱ
+      - 🇹🇼 VIP¹台湾01-1.0x |移联|家宽|XHTTP
+      - 🇹🇼 台湾04-1.0x |移联|家宽
+      - 🇹🇼 VIP³台湾02-1.0x |移联|家宽
+      - 🇹🇼 台湾03-1.0x |移联|家宽
+      - 🇹🇼 VIP²台湾04-2.0x |AWS|静态Ⅰ
+      - 🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅱ
+      - 🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅲ-Ⅲ
+      - 🇹🇼 VIP³台湾05-18x |三网·优化|静态
+      - 🇹🇼 VIP¹台湾06-15x |透传
   - name: YouTube
     type: select
     proxies:
       - 海外集中
-      - 🇹🇼 台湾01-1.0x |移联|家宽|XHTTP
-      - 🇹🇼 台湾02-1.0x |移联|家宽
-      - 🇹🇼 台湾03-1.0x |移联|家宽|XHTTP
+      - 🇹🇼 VIP²台湾01-1.0x |移联|家宽Ⅱ
+      - 🇹🇼 VIP¹台湾01-1.0x |移联|家宽|XHTTP
+      - 🇹🇼 台湾04-1.0x |移联|家宽
+      - 🇹🇼 VIP³台湾02-1.0x |移联|家宽
+      - 🇹🇼 台湾03-1.0x |移联|家宽
+      - 🇹🇼 VIP²台湾04-2.0x |AWS|静态Ⅰ
+      - 🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅱ
+      - 🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅲ-Ⅲ
+      - 🇹🇼 VIP³台湾05-18x |三网·优化|静态
+      - 🇹🇼 VIP¹台湾06-15x |透传
   - name: GitHub
     type: select
     proxies:
       - 海外集中
-      - 🇹🇼 台湾01-1.0x |移联|家宽|XHTTP
-      - 🇹🇼 台湾02-1.0x |移联|家宽
-      - 🇹🇼 台湾03-1.0x |移联|家宽|XHTTP
+      - 🇹🇼 VIP²台湾01-1.0x |移联|家宽Ⅱ
+      - 🇹🇼 VIP¹台湾01-1.0x |移联|家宽|XHTTP
+      - 🇹🇼 台湾04-1.0x |移联|家宽
+      - 🇹🇼 VIP³台湾02-1.0x |移联|家宽
+      - 🇹🇼 台湾03-1.0x |移联|家宽
+      - 🇹🇼 VIP²台湾04-2.0x |AWS|静态Ⅰ
+      - 🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅱ
+      - 🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅲ-Ⅲ
+      - 🇹🇼 VIP³台湾05-18x |三网·优化|静态
+      - 🇹🇼 VIP¹台湾06-15x |透传
   - name: Telegram
     type: select
     proxies:
       - 海外集中
-      - 🇹🇼 台湾01-1.0x |移联|家宽|XHTTP
-      - 🇹🇼 台湾02-1.0x |移联|家宽
-      - 🇹🇼 台湾03-1.0x |移联|家宽|XHTTP
+      - 🇹🇼 VIP²台湾01-1.0x |移联|家宽Ⅱ
+      - 🇹🇼 VIP¹台湾01-1.0x |移联|家宽|XHTTP
+      - 🇹🇼 台湾04-1.0x |移联|家宽
+      - 🇹🇼 VIP³台湾02-1.0x |移联|家宽
+      - 🇹🇼 台湾03-1.0x |移联|家宽
+      - 🇹🇼 VIP²台湾04-2.0x |AWS|静态Ⅰ
+      - 🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅱ
+      - 🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅲ-Ⅲ
+      - 🇹🇼 VIP³台湾05-18x |三网·优化|静态
+      - 🇹🇼 VIP¹台湾06-15x |透传
   - name: 流媒体
     type: select
     proxies:
       - 海外集中
-      - 🇹🇼 台湾01-1.0x |移联|家宽|XHTTP
-      - 🇹🇼 台湾02-1.0x |移联|家宽
-      - 🇹🇼 台湾03-1.0x |移联|家宽|XHTTP
+      - 🇹🇼 VIP²台湾01-1.0x |移联|家宽Ⅱ
+      - 🇹🇼 VIP¹台湾01-1.0x |移联|家宽|XHTTP
+      - 🇹🇼 台湾04-1.0x |移联|家宽
+      - 🇹🇼 VIP³台湾02-1.0x |移联|家宽
+      - 🇹🇼 台湾03-1.0x |移联|家宽
+      - 🇹🇼 VIP²台湾04-2.0x |AWS|静态Ⅰ
+      - 🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅱ
+      - 🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅲ-Ⅲ
+      - 🇹🇼 VIP³台湾05-18x |三网·优化|静态
+      - 🇹🇼 VIP¹台湾06-15x |透传
   - name: TikTok
     type: select
     proxies:
       - 海外集中
-      - 🇹🇼 台湾01-1.0x |移联|家宽|XHTTP
-      - 🇹🇼 台湾02-1.0x |移联|家宽
-      - 🇹🇼 台湾03-1.0x |移联|家宽|XHTTP
+      - 🇹🇼 VIP²台湾01-1.0x |移联|家宽Ⅱ
+      - 🇹🇼 VIP¹台湾01-1.0x |移联|家宽|XHTTP
+      - 🇹🇼 台湾04-1.0x |移联|家宽
+      - 🇹🇼 VIP³台湾02-1.0x |移联|家宽
+      - 🇹🇼 台湾03-1.0x |移联|家宽
+      - 🇹🇼 VIP²台湾04-2.0x |AWS|静态Ⅰ
+      - 🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅱ
+      - 🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅲ-Ⅲ
+      - 🇹🇼 VIP³台湾05-18x |三网·优化|静态
+      - 🇹🇼 VIP¹台湾06-15x |透传
   - name: Spotify
     type: select
     proxies:
       - 海外集中
-      - 🇹🇼 台湾01-1.0x |移联|家宽|XHTTP
-      - 🇹🇼 台湾02-1.0x |移联|家宽
-      - 🇹🇼 台湾03-1.0x |移联|家宽|XHTTP
+      - 🇹🇼 VIP²台湾01-1.0x |移联|家宽Ⅱ
+      - 🇹🇼 VIP¹台湾01-1.0x |移联|家宽|XHTTP
+      - 🇹🇼 台湾04-1.0x |移联|家宽
+      - 🇹🇼 VIP³台湾02-1.0x |移联|家宽
+      - 🇹🇼 台湾03-1.0x |移联|家宽
+      - 🇹🇼 VIP²台湾04-2.0x |AWS|静态Ⅰ
+      - 🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅱ
+      - 🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅲ-Ⅲ
+      - 🇹🇼 VIP³台湾05-18x |三网·优化|静态
+      - 🇹🇼 VIP¹台湾06-15x |透传
   - name: PayPal
     type: select
     proxies:
       - 海外集中
-      - 🇹🇼 台湾01-1.0x |移联|家宽|XHTTP
-      - 🇹🇼 台湾02-1.0x |移联|家宽
-      - 🇹🇼 台湾03-1.0x |移联|家宽|XHTTP
+      - 🇹🇼 VIP²台湾01-1.0x |移联|家宽Ⅱ
+      - 🇹🇼 VIP¹台湾01-1.0x |移联|家宽|XHTTP
+      - 🇹🇼 台湾04-1.0x |移联|家宽
+      - 🇹🇼 VIP³台湾02-1.0x |移联|家宽
+      - 🇹🇼 台湾03-1.0x |移联|家宽
+      - 🇹🇼 VIP²台湾04-2.0x |AWS|静态Ⅰ
+      - 🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅱ
+      - 🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅲ-Ⅲ
+      - 🇹🇼 VIP³台湾05-18x |三网·优化|静态
+      - 🇹🇼 VIP¹台湾06-15x |透传
   - name: Apple
     type: select
     proxies:
       - DIRECT
       - 海外集中
-      - 🇹🇼 台湾01-1.0x |移联|家宽|XHTTP
-      - 🇹🇼 台湾02-1.0x |移联|家宽
-      - 🇹🇼 台湾03-1.0x |移联|家宽|XHTTP
+      - 🇹🇼 VIP²台湾01-1.0x |移联|家宽Ⅱ
+      - 🇹🇼 VIP¹台湾01-1.0x |移联|家宽|XHTTP
+      - 🇹🇼 台湾04-1.0x |移联|家宽
+      - 🇹🇼 VIP³台湾02-1.0x |移联|家宽
+      - 🇹🇼 台湾03-1.0x |移联|家宽
+      - 🇹🇼 VIP²台湾04-2.0x |AWS|静态Ⅰ
+      - 🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅱ
+      - 🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅲ-Ⅲ
+      - 🇹🇼 VIP³台湾05-18x |三网·优化|静态
+      - 🇹🇼 VIP¹台湾06-15x |透传
   - name: Microsoft
     type: select
     proxies:
       - DIRECT
       - 海外集中
-      - 🇹🇼 台湾01-1.0x |移联|家宽|XHTTP
-      - 🇹🇼 台湾02-1.0x |移联|家宽
-      - 🇹🇼 台湾03-1.0x |移联|家宽|XHTTP
+      - 🇹🇼 VIP²台湾01-1.0x |移联|家宽Ⅱ
+      - 🇹🇼 VIP¹台湾01-1.0x |移联|家宽|XHTTP
+      - 🇹🇼 台湾04-1.0x |移联|家宽
+      - 🇹🇼 VIP³台湾02-1.0x |移联|家宽
+      - 🇹🇼 台湾03-1.0x |移联|家宽
+      - 🇹🇼 VIP²台湾04-2.0x |AWS|静态Ⅰ
+      - 🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅱ
+      - 🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅲ-Ⅲ
+      - 🇹🇼 VIP³台湾05-18x |三网·优化|静态
+      - 🇹🇼 VIP¹台湾06-15x |透传
   - name: 游戏平台
     type: select
     proxies:
       - DIRECT
       - 海外集中
-      - 🇹🇼 台湾01-1.0x |移联|家宽|XHTTP
-      - 🇹🇼 台湾02-1.0x |移联|家宽
-      - 🇹🇼 台湾03-1.0x |移联|家宽|XHTTP
+      - 🇹🇼 VIP²台湾01-1.0x |移联|家宽Ⅱ
+      - 🇹🇼 VIP¹台湾01-1.0x |移联|家宽|XHTTP
+      - 🇹🇼 台湾04-1.0x |移联|家宽
+      - 🇹🇼 VIP³台湾02-1.0x |移联|家宽
+      - 🇹🇼 台湾03-1.0x |移联|家宽
+      - 🇹🇼 VIP²台湾04-2.0x |AWS|静态Ⅰ
+      - 🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅱ
+      - 🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅲ-Ⅲ
+      - 🇹🇼 VIP³台湾05-18x |三网·优化|静态
+      - 🇹🇼 VIP¹台湾06-15x |透传
   - name: 其他流量
     type: select
     proxies:
       - 海外集中
-      - 🇹🇼 台湾01-1.0x |移联|家宽|XHTTP
-      - 🇹🇼 台湾02-1.0x |移联|家宽
-      - 🇹🇼 台湾03-1.0x |移联|家宽|XHTTP
+      - 🇹🇼 VIP²台湾01-1.0x |移联|家宽Ⅱ
+      - 🇹🇼 VIP¹台湾01-1.0x |移联|家宽|XHTTP
+      - 🇹🇼 台湾04-1.0x |移联|家宽
+      - 🇹🇼 VIP³台湾02-1.0x |移联|家宽
+      - 🇹🇼 台湾03-1.0x |移联|家宽
+      - 🇹🇼 VIP²台湾04-2.0x |AWS|静态Ⅰ
+      - 🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅱ
+      - 🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅲ-Ⅲ
+      - 🇹🇼 VIP³台湾05-18x |三网·优化|静态
+      - 🇹🇼 VIP¹台湾06-15x |透传
 rules:
   - DOMAIN,77.74.199.188,DIRECT
   - DOMAIN,localhost,DIRECT
