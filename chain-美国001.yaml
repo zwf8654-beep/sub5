@@ -1,0 +1,201 @@
+# 通用链式配置：链式代理 → SOCKS5 落地
+# 节点已内置；机场更新后请重新转换并上传
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+profile:
+  store-selected: true
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  nameserver:
+  - https://dns.alidns.com/dns-query
+  - https://doh.pub/dns-query
+proxies:
+- name: 链式｜1｜🇹🇼 VIP¹台湾01-1.0x |移联|家宽|XHTTP
+  type: vless
+  server: dash-tw-ts02.cqiqiqi.top
+  port: 443
+  uuid: af5386f4-eb97-486c-b38b-5ab59f3db061
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: null
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  servername: swdist.apple.com
+  reality-opts:
+    public-key: vc7QnMfKSbSytUu7N6uCUO1aKRZCaYeeXOngnNkvXlo
+    short-id: ecbc504f85778c
+  client-fingerprint: safari
+  network: xhttp
+  xhttp-opts:
+    path: /assets/r8k2/
+    host: download-porter.hoyoverse.com
+    mode: auto
+- name: 链式｜2｜🇹🇼 台湾04-1.0x |移联|家宽
+  type: tuic
+  server: darned.xuyuuuuan.top
+  port: 443
+  udp: true
+  uuid: af5386f4-eb97-486c-b38b-5ab59f3db061
+  password: af5386f4-eb97-486c-b38b-5ab59f3db061
+  skip-cert-verify: false
+  sni: darned.xuyuuuuan.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜3｜🇹🇼 VIP¹台湾03-5.0x |待修复|XHTTPⅠ
+  type: vless
+  server: cdn-jp-update02.catchu.top
+  port: 8443
+  uuid: af5386f4-eb97-486c-b38b-5ab59f3db061
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: null
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  servername: swdist.apple.com
+  reality-opts:
+    public-key: 2qVmjXg9OPXqG2xVF3KJLIN5t4d9jD1jb47JYFYufjc
+    short-id: 6523be1216d3
+  client-fingerprint: safari
+  network: xhttp
+  xhttp-opts:
+    path: /assets/r8k2/
+    host: swdist.apple.com
+    mode: auto
+- name: 链式｜4｜🇹🇼 VIP¹台湾04-2.0x |AWS|静态
+  type: tuic
+  server: game-server.yhjust.top
+  port: 443
+  udp: true
+  uuid: af5386f4-eb97-486c-b38b-5ab59f3db061
+  password: af5386f4-eb97-486c-b38b-5ab59f3db061
+  skip-cert-verify: false
+  sni: game-server.yhjust.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜5｜🇹🇼 VIP¹台湾05-6.0x |三网 Ⅳ
+  type: tuic
+  server: cdn-alice-50.blannn.top
+  port: 443
+  udp: true
+  uuid: af5386f4-eb97-486c-b38b-5ab59f3db061
+  password: af5386f4-eb97-486c-b38b-5ab59f3db061
+  skip-cert-verify: false
+  sni: cdn-alice-50.blannn.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜6｜🇹🇼 VIP¹台湾06-15x |透传
+  type: ss
+  server: dn.yhjust.top
+  port: 34005
+  cipher: aes-128-gcm
+  password: af5386f4-eb97-486c-b38b-5ab59f3db061
+  udp: true
+- name: 链式｜7｜🇹🇼 台湾01-1.0x |移联|家宽|XHTTP
+  type: vless
+  server: cdn-tw-game-server.cococogame.top
+  port: 443
+  uuid: af5386f4-eb97-486c-b38b-5ab59f3db061
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: null
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  servername: download-porter.hoyoverse.com
+  reality-opts:
+    public-key: JOqG3XQ-_s0dL0LzzW4WwZg7aUwzUVodEo3qQ6521FE
+    short-id: fccf3fc65ab6ebb0
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /assets/r8k2/
+    host: download-porter.hoyoverse.com
+    mode: auto
+- name: 链式｜8｜🇹🇼 台湾02-1.0x |移联|家宽
+  type: tuic
+  server: match-api.dafkkk.com
+  port: 443
+  udp: true
+  uuid: af5386f4-eb97-486c-b38b-5ab59f3db061
+  password: af5386f4-eb97-486c-b38b-5ab59f3db061
+  skip-cert-verify: false
+  sni: match-api.dafkkk.com
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜9｜🇹🇼 台湾03-1.0x |移联|家宽|XHTTP
+  type: vless
+  server: cdn-tw-game-server.cococonh.top
+  port: 443
+  uuid: af5386f4-eb97-486c-b38b-5ab59f3db061
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: null
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  servername: updates.cdn-apple.com
+  reality-opts:
+    public-key: vW2JZ3iYaqAqGw-bG98WQRjYu39QZXlAm_PGf2_6qiA
+    short-id: 2a56c787d840
+  client-fingerprint: safari
+  network: xhttp
+  xhttp-opts:
+    path: /assets/r8k2/
+    host: updates.cdn-apple.com
+    mode: auto
+- name: SOCKS5落地
+  type: socks5
+  server: 204.1.126.240
+  port: 443
+  username: LbT97lWf
+  password: LbT97lWf
+  udp: false
+  dialer-proxy: 链式代理
+proxy-groups:
+- name: 出口选择
+  type: select
+  proxies:
+  - SOCKS5落地
+  - 链式代理
+- name: 链式代理
+  type: select
+  proxies:
+  - 链式｜1｜🇹🇼 VIP¹台湾01-1.0x |移联|家宽|XHTTP
+  - 链式｜2｜🇹🇼 台湾04-1.0x |移联|家宽
+  - 链式｜3｜🇹🇼 VIP¹台湾03-5.0x |待修复|XHTTPⅠ
+  - 链式｜4｜🇹🇼 VIP¹台湾04-2.0x |AWS|静态
+  - 链式｜5｜🇹🇼 VIP¹台湾05-6.0x |三网 Ⅳ
+  - 链式｜6｜🇹🇼 VIP¹台湾06-15x |透传
+  - 链式｜7｜🇹🇼 台湾01-1.0x |移联|家宽|XHTTP
+  - 链式｜8｜🇹🇼 台湾02-1.0x |移联|家宽
+  - 链式｜9｜🇹🇼 台湾03-1.0x |移联|家宽|XHTTP
+rules:
+- IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+- IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+- IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+- IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+- AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
+- MATCH,出口选择
