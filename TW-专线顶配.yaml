@@ -100,14 +100,14 @@ proxies:
     type: anytls
     server: oneman-tw01.kuyau.top
     port: 443
-    password: fdcf349b-7125-4abc-b8d3-e656c08b4400
+    password: 4535dd83-f146-4058-bc90-7a0496c480f8
     udp: true
     sni: oneman-tw01.kuyau.top
   - name: 🇹🇼 VIP¹台湾01-1.0x |移联|家宽|XHTTP
     type: vless
     server: dash-tw-ts02.cqiqiqi.top
     port: 443
-    uuid: fdcf349b-7125-4abc-b8d3-e656c08b4400
+    uuid: 4535dd83-f146-4058-bc90-7a0496c480f8
     alterId: 0
     cipher: auto
     udp: true
@@ -130,8 +130,8 @@ proxies:
     server: darned.xuyuuuuan.top
     port: 443
     udp: true
-    uuid: fdcf349b-7125-4abc-b8d3-e656c08b4400
-    password: fdcf349b-7125-4abc-b8d3-e656c08b4400
+    uuid: 4535dd83-f146-4058-bc90-7a0496c480f8
+    password: 4535dd83-f146-4058-bc90-7a0496c480f8
     skip-cert-verify: false
     sni: darned.xuyuuuuan.top
     alpn:
@@ -143,8 +143,8 @@ proxies:
     server: cdn-tw-game-server.cococogame.top
     port: 8443
     udp: true
-    uuid: fdcf349b-7125-4abc-b8d3-e656c08b4400
-    password: fdcf349b-7125-4abc-b8d3-e656c08b4400
+    uuid: 4535dd83-f146-4058-bc90-7a0496c480f8
+    password: 4535dd83-f146-4058-bc90-7a0496c480f8
     skip-cert-verify: false
     sni: cdn-tw-game-server.cococogame.top
     alpn:
@@ -156,8 +156,8 @@ proxies:
     server: cdn-tw-game-server.cococonh.top
     port: 8443
     udp: true
-    uuid: fdcf349b-7125-4abc-b8d3-e656c08b4400
-    password: fdcf349b-7125-4abc-b8d3-e656c08b4400
+    uuid: 4535dd83-f146-4058-bc90-7a0496c480f8
+    password: 4535dd83-f146-4058-bc90-7a0496c480f8
     skip-cert-verify: false
     sni: cdn-tw-game-server.cococonh.top
     alpn:
@@ -169,8 +169,8 @@ proxies:
     server: cdn-jp-lal-03.behindkkk.top
     port: 443
     udp: true
-    uuid: fdcf349b-7125-4abc-b8d3-e656c08b4400
-    password: fdcf349b-7125-4abc-b8d3-e656c08b4400
+    uuid: 4535dd83-f146-4058-bc90-7a0496c480f8
+    password: 4535dd83-f146-4058-bc90-7a0496c480f8
     skip-cert-verify: false
     sni: cdn-jp-lal-03.behindkkk.top
     alpn:
@@ -181,7 +181,7 @@ proxies:
     type: vless
     server: cdn-ali20-aco.cocoke.top
     port: 443
-    uuid: fdcf349b-7125-4abc-b8d3-e656c08b4400
+    uuid: 4535dd83-f146-4058-bc90-7a0496c480f8
     alterId: 0
     cipher: auto
     udp: true
@@ -200,7 +200,7 @@ proxies:
     server: dn.yhjust.top
     port: 34005
     cipher: aes-128-gcm
-    password: fdcf349b-7125-4abc-b8d3-e656c08b4400
+    password: 4535dd83-f146-4058-bc90-7a0496c480f8
     udp: true
 proxy-groups:
   - name: 海外集中
