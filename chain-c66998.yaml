@@ -1,0 +1,145 @@
+# 通用链式配置：链式代理 → SOCKS5 落地
+# 节点已内置；机场更新后请重新转换并上传
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+profile:
+  store-selected: true
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  nameserver:
+  - https://dns.alidns.com/dns-query
+  - https://doh.pub/dns-query
+proxies:
+- name: 链式｜1｜🇹🇼 VIP²台湾01-1.0x |移联|家宽Ⅱ
+  type: anytls
+  server: oneman-tw01.kuyau.top
+  port: 443
+  password: a554a5e2-3c54-4766-8fdc-dc8edc23950f
+  udp: true
+  sni: oneman-tw01.kuyau.top
+- name: 链式｜2｜🇹🇼 VIP¹台湾01-1.0x |移联|家宽|XHTTP
+  type: vless
+  server: dash-tw-ts02.cqiqiqi.top
+  port: 443
+  uuid: a554a5e2-3c54-4766-8fdc-dc8edc23950f
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: null
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  servername: swdist.apple.com
+  reality-opts:
+    public-key: vc7QnMfKSbSytUu7N6uCUO1aKRZCaYeeXOngnNkvXlo
+    short-id: ecbc504f85778c
+  client-fingerprint: safari
+  network: xhttp
+  xhttp-opts:
+    path: /assets/r8k2/
+    host: download-porter.hoyoverse.com
+    mode: auto
+- name: 链式｜3｜🇹🇼 台湾04-1.0x |移联|家宽
+  type: tuic
+  server: darned.xuyuuuuan.top
+  port: 443
+  udp: true
+  uuid: a554a5e2-3c54-4766-8fdc-dc8edc23950f
+  password: a554a5e2-3c54-4766-8fdc-dc8edc23950f
+  skip-cert-verify: false
+  sni: darned.xuyuuuuan.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜4｜🇹🇼 台湾03-1.0x |移联|家宽
+  type: tuic
+  server: cdn-tw-game-server.cococonh.top
+  port: 8443
+  udp: true
+  uuid: a554a5e2-3c54-4766-8fdc-dc8edc23950f
+  password: a554a5e2-3c54-4766-8fdc-dc8edc23950f
+  skip-cert-verify: false
+  sni: cdn-tw-game-server.cococonh.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜5｜🇹🇼 VIP²台湾04-2.0x |AWS|静态Ⅰ
+  type: tuic
+  server: cdn-jp-lal-03.behindkkk.top
+  port: 443
+  udp: true
+  uuid: a554a5e2-3c54-4766-8fdc-dc8edc23950f
+  password: a554a5e2-3c54-4766-8fdc-dc8edc23950f
+  skip-cert-verify: false
+  sni: cdn-jp-lal-03.behindkkk.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜6｜🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅰ
+  type: vless
+  server: cdn-hk-ali-004.blannn.top
+  port: 443
+  uuid: a554a5e2-3c54-4766-8fdc-dc8edc23950f
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  servername: swdist.apple.com
+  reality-opts:
+    public-key: zGtGuzLnOlxEuHeBwDV3p7zxXXQp9R18Ck1yeTdu8xo
+    short-id: 1518e76288
+  client-fingerprint: safari
+  network: tcp
+- name: 链式｜7｜🇹🇼 VIP¹台湾06-15x |透传
+  type: ss
+  server: dn.yhjust.top
+  port: 34005
+  cipher: aes-128-gcm
+  password: a554a5e2-3c54-4766-8fdc-dc8edc23950f
+  udp: true
+- name: SOCKS5落地
+  type: socks5
+  server: 204.1.126.240
+  port: 443
+  username: LbT97lWf
+  password: LbT97lWf
+  udp: false
+  dialer-proxy: 链式代理
+proxy-groups:
+- name: 出口选择
+  type: select
+  proxies:
+  - SOCKS5落地
+  - 链式代理
+- name: 链式代理
+  type: select
+  proxies:
+  - 链式｜1｜🇹🇼 VIP²台湾01-1.0x |移联|家宽Ⅱ
+  - 链式｜2｜🇹🇼 VIP¹台湾01-1.0x |移联|家宽|XHTTP
+  - 链式｜3｜🇹🇼 台湾04-1.0x |移联|家宽
+  - 链式｜4｜🇹🇼 台湾03-1.0x |移联|家宽
+  - 链式｜5｜🇹🇼 VIP²台湾04-2.0x |AWS|静态Ⅰ
+  - 链式｜6｜🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅰ
+  - 链式｜7｜🇹🇼 VIP¹台湾06-15x |透传
+rules:
+- IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+- IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+- IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+- IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+- AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
+- MATCH,出口选择
