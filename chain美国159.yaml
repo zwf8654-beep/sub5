@@ -1,0 +1,954 @@
+# 通用链式配置：链式代理 → SOCKS5 落地
+# 节点已内置；机场更新后请重新转换并上传
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+profile:
+  store-selected: true
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  nameserver:
+  - https://dns.alidns.com/dns-query
+  - https://doh.pub/dns-query
+proxies:
+- name: 链式｜1｜剩余流量：1000 GB
+  type: ss
+  server: 127.0.0.1
+  port: 443
+  cipher: aes-128-gcm
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  udp: true
+- name: 链式｜2｜距离下次重置剩余：31 天
+  type: ss
+  server: 127.0.0.1
+  port: 443
+  cipher: aes-128-gcm
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  udp: true
+- name: 链式｜3｜套餐到期：2027-01-15
+  type: ss
+  server: 127.0.0.1
+  port: 443
+  cipher: aes-128-gcm
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  udp: true
+- name: 链式｜4｜海外集中站
+  type: ss
+  server: 127.0.0.1
+  port: 443
+  cipher: aes-128-gcm
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  udp: true
+- name: 链式｜5｜请每日清晨·更新一次订阅
+  type: ss
+  server: 127.0.0.1
+  port: 443
+  cipher: aes-128-gcm
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  udp: true
+- name: 链式｜6｜🇹🇼 VIP²台湾01-1.0x |移联|家宽Ⅱ
+  type: anytls
+  server: oneman-tw01.kuyau.top
+  port: 443
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  udp: true
+  sni: oneman-tw01.kuyau.top
+- name: 链式｜7｜🇹🇼 VIP¹台湾01-1.0x |移联|家宽|XHTTP
+  type: vless
+  server: dash-tw-ts02.cqiqiqi.top
+  port: 443
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: null
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  servername: swdist.apple.com
+  reality-opts:
+    public-key: vc7QnMfKSbSytUu7N6uCUO1aKRZCaYeeXOngnNkvXlo
+    short-id: ecbc504f85778c
+  client-fingerprint: safari
+  network: xhttp
+  xhttp-opts:
+    path: /assets/r8k2/
+    host: download-porter.hoyoverse.com
+    mode: auto
+- name: 链式｜8｜🇹🇼 台湾04-1.0x |移联|家宽
+  type: tuic
+  server: darned.xuyuuuuan.top
+  port: 443
+  udp: true
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  skip-cert-verify: false
+  sni: darned.xuyuuuuan.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜9｜🇹🇼 VIP³台湾02-1.0x |移联|家宽
+  type: tuic
+  server: cdn-tw-game-server.cococogame.top
+  port: 8443
+  udp: true
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  skip-cert-verify: false
+  sni: cdn-tw-game-server.cococogame.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜10｜🇹🇼 台湾03-1.0x |移联|家宽
+  type: tuic
+  server: cdn-tw-game-server.cococonh.top
+  port: 8443
+  udp: true
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  skip-cert-verify: false
+  sni: cdn-tw-game-server.cococonh.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜11｜🇹🇼 VIP²台湾04-2.0x |AWS|静态Ⅰ
+  type: tuic
+  server: cdn-jp-lal-03.behindkkk.top
+  port: 443
+  udp: true
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  skip-cert-verify: false
+  sni: cdn-jp-lal-03.behindkkk.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜12｜🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅱ-Ⅲ
+  type: vless
+  server: cdn-hk-ali35-t.dtddpol.top
+  port: 443
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  servername: swdist.apple.com
+  reality-opts:
+    public-key: IZmfqhpCg8NmYal7M8bBYGRRzdfL5AXp_iKVmJR-v38
+    short-id: '1299525514'
+  client-fingerprint: safari
+  network: tcp
+- name: 链式｜13｜🇹🇼 VIP¹台湾06-15x |透传
+  type: ss
+  server: dn.yhjust.top
+  port: 34005
+  cipher: aes-128-gcm
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  udp: true
+- name: 链式｜14｜🇭🇰 VIP³香港01-5.0x |待修复
+  type: anytls
+  server: cdn-hk-if02-5t.cococonh.top
+  port: 10443
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  udp: true
+  sni: cdn-hk-if02-5t.cococonh.top
+- name: 链式｜15｜🇭🇰 VIP²香港06-5.0x |移动·优化Ⅰ
+  type: tuic
+  server: game-server.aiqiqiqi.top
+  port: 8443
+  udp: true
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  skip-cert-verify: false
+  sni: game-server.aiqiqiqi.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜16｜🇭🇰 VIP²香港07-8.0x |电联Ⅱ-Ⅱ
+  type: vless
+  server: cdn-ali19.cococogame.top
+  port: 443
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  servername: swdist.apple.com
+  reality-opts:
+    public-key: Jb_-i-2AP2TCTTjZrAgzpatMUT-IVDq93J1eJp-gKSk
+    short-id: 1e4443b9
+  client-fingerprint: ios
+  network: tcp
+- name: 链式｜17｜🇭🇰 VIP²香港08-8.0x |三网|家宽Ⅱ
+  type: tuic
+  server: cdn-hk-ali02-cdt.kuyau.top
+  port: 443
+  udp: true
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  skip-cert-verify: false
+  sni: cdn-hk-ali02-cdt.kuyau.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜18｜🇭🇰 VIP²香港09-8.0x |电联Ⅱ-Ⅲ
+  type: anytls
+  server: cdn-hk-ali-36.dtddpol.top
+  port: 443
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  udp: true
+  sni: cdn-hk-ali-36.dtddpol.top
+- name: 链式｜19｜🇭🇰 VIP³香港12-18x |三网·优化|Ⅳ
+  type: anytls
+  server: cdn-hk-gm03-match.plmplm.org
+  port: 443
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  udp: true
+  sni: cdn-hk-gm03-match.plmplm.org
+- name: 链式｜20｜🇭🇰 VIP¹香港12-15x |透传
+  type: ss
+  server: dn.yhjust.top
+  port: 33001
+  cipher: aes-128-gcm
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  udp: true
+- name: 链式｜21｜🇭🇰 VIP¹香港13-15x |低限制
+  type: ss
+  server: dn.yhjust.top
+  port: 33002
+  cipher: aes-128-gcm
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  udp: true
+- name: 链式｜22｜🇯🇵 VIP³日本02-5.0x |待修复
+  type: anytls
+  server: down.plmplm.org
+  port: 10443
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  udp: true
+  sni: down.plmplm.org
+- name: 链式｜23｜🇯🇵 VIP²日本05-2.0x |移联
+  type: tuic
+  server: gateway.dttwdd.top
+  port: 8443
+  udp: true
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  skip-cert-verify: false
+  sni: gateway.dttwdd.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜24｜🇯🇵 VIP¹日本06-3.0x |AWS Ⅲ
+  type: tuic
+  server: cdn-jp06-ack.cococonh.top
+  port: 443
+  udp: true
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  skip-cert-verify: false
+  sni: cdn-jp06-ack.cococonh.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜25｜🇯🇵 VIP¹日本06-3.0x |AWS Ⅳ
+  type: tuic
+  server: cdn-jp-lal-02.plmplm.org
+  port: 443
+  udp: true
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  skip-cert-verify: false
+  sni: cdn-jp-lal-02.plmplm.org
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜26｜🇯🇵 VIP³日本09-8.0x |三网 Ⅱ
+  type: tuic
+  server: dash-jp-alice07.cqiqiqi.top
+  port: 443
+  udp: true
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  skip-cert-verify: false
+  sni: dash-jp-alice07.cqiqiqi.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜27｜🇯🇵 VIP³日本14-35x |三网·优化
+  type: anytls
+  server: cdn-jp-dm05.plmplm.org
+  port: 443
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  udp: true
+  sni: cdn-jp-dm05.plmplm.org
+- name: 链式｜28｜🇯🇵 VIP¹日本15-15x |透传
+  type: ss
+  server: dn.yhjust.top
+  port: 34001
+  cipher: aes-128-gcm
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  udp: true
+- name: 链式｜29｜🇸🇬 VIP³新加坡02-5.0x |待修复 Ⅲ
+  type: anytls
+  server: download-sg-ccd.cqiqiqi.top
+  port: 10443
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  udp: true
+  sni: download-sg-ccd.cqiqiqi.top
+- name: 链式｜30｜🇸🇬 VIP²新加坡03-3.0x |AWS Ⅳ
+  type: tuic
+  server: dash-lal-sg02.mnbmnb.top
+  port: 443
+  udp: true
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  skip-cert-verify: false
+  sni: dash-lal-sg02.mnbmnb.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜31｜🇸🇬 VIP²新加坡03-3.0x |AWS Ⅴ
+  type: tuic
+  server: cdn-sg06-cf.chovyqi.top
+  port: 443
+  udp: true
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  skip-cert-verify: false
+  sni: cdn-sg06-cf.chovyqi.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜32｜🇸🇬 VIP²新加坡06-8.0x |电联 Ⅲ
+  type: anytls
+  server: cdn-hk-alice51.cqiqiqi.top
+  port: 443
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  udp: true
+  sni: cdn-hk-alice51.cqiqiqi.top
+- name: 链式｜33｜🇸🇬 VIP²新加坡07-8.0x |三网
+  type: tuic
+  server: cdn-hkali-373839.cqiqiqi.top
+  port: 443
+  udp: true
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  skip-cert-verify: false
+  sni: cdn-hkali-373839.cqiqiqi.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜34｜🇸🇬 VIP³新加坡08-18x |三网·优化
+  type: anytls
+  server: cdn-hk-gmm02.blannn.top
+  port: 443
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  udp: true
+  sni: cdn-hk-gmm02.blannn.top
+- name: 链式｜35｜🇸🇬 VIP¹新加坡11-15x |透传
+  type: ss
+  server: dn.yhjust.top
+  port: 34002
+  cipher: aes-128-gcm
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  udp: true
+- name: 链式｜36｜🇰🇷 VIP²韩国02-4.5x |AWS|家宽
+  type: tuic
+  server: api-game.dttwdd.top
+  port: 443
+  udp: true
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  skip-cert-verify: false
+  sni: api-game.dttwdd.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜37｜🇰🇷 VIP²韩国03-8.0x |家宽Ⅰ
+  type: anytls
+  server: cdn-alice-01-k.catchu.top
+  port: 443
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  udp: true
+  sni: cdn-alice-01-k.catchu.top
+- name: 链式｜38｜🇰🇷 VIP³韩国01-4.5x |AWS|家宽
+  type: tuic
+  server: cdn-kr03-match.cococonh.top
+  port: 443
+  udp: true
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  skip-cert-verify: false
+  sni: cdn-kr03-match.cococonh.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜39｜🇰🇷 VIP³韩国02-8.0x |家宽
+  type: anytls
+  server: dash-alice-20.mnbmnb.top
+  port: 443
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  udp: true
+  sni: dash-alice-20.mnbmnb.top
+- name: 链式｜40｜🇰🇷 VIP³韩国03-8.0x |家宽
+  type: anytls
+  server: cdn-alice-05-k.chovyqi.top
+  port: 443
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  udp: true
+  sni: cdn-alice-05-k.chovyqi.top
+- name: 链式｜41｜🇺🇸 VIP²美国02-5.0x |三网
+  type: anytls
+  server: zone.aceqiqiqi.top
+  port: 443
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  udp: true
+  sni: zone.aceqiqiqi.top
+- name: 链式｜42｜🇺🇸 VIP²美国05-8.0x |三网·优化
+  type: vless
+  server: static.blannn.top
+  port: 443
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  servername: swdist.apple.com
+  reality-opts:
+    public-key: cN29oJN85Q6FsH30gYcFE_mh_sa4qgcQrsMzTNtcGjI
+    short-id: 038653ddc6b585fa
+  client-fingerprint: ios
+  network: tcp
+- name: 链式｜43｜🇺🇸 VIP³美国01-5.0x |三网
+  type: tuic
+  server: cdn-lax-nubmer.cqiqiqi.top
+  port: 443
+  udp: true
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  skip-cert-verify: false
+  sni: cdn-lax-nubmer.cqiqiqi.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜44｜🇺🇸 VIP³美国03-8.0x |三网·优化 Ⅳ
+  type: anytls
+  server: cdn-lax-game-api.xuyuuuuan.top
+  port: 443
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  udp: true
+  sni: cdn-lax-game-api.xuyuuuuan.top
+- name: 链式｜45｜🇺🇸 VIP¹美国08-15x |透传
+  type: ss
+  server: dn.yhjust.top
+  port: 35001
+  cipher: aes-128-gcm
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  udp: true
+- name: 链式｜46｜🇩🇪 VIP²德国02-3.5x |三网 Ⅲ
+  type: tuic
+  server: de-cdn-ak03.dafkkk.com
+  port: 443
+  udp: true
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  skip-cert-verify: false
+  sni: de-cdn-ak03.dafkkk.com
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜47｜🇬🇧 VIP¹英国02-3.5x |三网
+  type: tuic
+  server: cdn-de-ak04.dafkkk.com
+  port: 443
+  udp: true
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  skip-cert-verify: false
+  sni: cdn-de-ak04.dafkkk.com
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜48｜🇫🇷 法国01-2.0x |AWS
+  type: vless
+  server: dash.cqiqiqi.top
+  port: 443
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  servername: updates.cdn-apple.com
+  reality-opts:
+    public-key: pYaygHR5KCx-OvvTBbstoJWrKA3SieL10gXYBX5tXgc
+    short-id: c37da558432718
+  client-fingerprint: ios
+  network: tcp
+- name: 链式｜49｜🇳🇬 尼日利亚01-2.0x |AWS
+  type: vless
+  server: dash.cqiqiqi.top
+  port: 8443
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  servername: updates.cdn-apple.com
+  reality-opts:
+    public-key: aHGZx5Glg-YtSEKnKs91CqNLmo3kt4lKeMD4m1t260w
+    short-id: 24eb7d2d561b
+  client-fingerprint: ios
+  network: tcp
+- name: 链式｜50｜🇮🇳 印度01-2.0x |AWS
+  type: vless
+  server: dash.cqiqiqi.top
+  port: 10443
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  servername: updates.cdn-apple.com
+  reality-opts:
+    public-key: 5TS-caSJrfSA6J9JSLLRtIakfWlQjdGJzBwK20qNNzY
+    short-id: d7d369a367959a
+  client-fingerprint: ios
+  network: tcp
+- name: 链式｜51｜🇮🇳 印度02-15x |透传
+  type: ss
+  server: dn.yhjust.top
+  port: 25001
+  cipher: aes-128-gcm
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  udp: true
+- name: 链式｜52｜🇮🇳 VIP²印度03-8.0x |原生IP
+  type: anytls
+  server: cdn-alice-07-yd.chovyqi.top
+  port: 443
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  udp: true
+  sni: cdn-alice-07-yd.chovyqi.top
+- name: 链式｜53｜🇻🇳 越南01-2.0x |AWS
+  type: vless
+  server: dash.cqiqiqi.top
+  port: 24443
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  servername: updates.cdn-apple.com
+  reality-opts:
+    public-key: GOfv4ojaGoxLGNhZsBGny2Iw5Qj_mry7mx9C0LDxZFI
+    short-id: af005ec56070fb
+  client-fingerprint: ios
+  network: tcp
+- name: 链式｜54｜🇷🇺 俄罗斯01-2.0x |AWS
+  type: vless
+  server: dash.cqiqiqi.top
+  port: 54443
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  alterId: 0
+  cipher: auto
+  udp: true
+  flow: xtls-rprx-vision
+  encryption: none
+  tls: true
+  skip-cert-verify: false
+  servername: updates.cdn-apple.com
+  reality-opts:
+    public-key: guNXgpmoorcKY4RMeTK3jI8kGOetZBY8-015NCIbf1Y
+    short-id: c13855c6c02997e8
+  client-fingerprint: ios
+  network: tcp
+- name: 链式｜55｜🇲🇾 马来西亚01-2.0x |AWS
+  type: tuic
+  server: cdn-sg-xz01.cqiqiqi.top
+  port: 443
+  udp: true
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  skip-cert-verify: false
+  sni: cdn-sg-xz01.cqiqiqi.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜56｜🇦🇺 澳大利亚01-2.0x |AWS
+  type: tuic
+  server: cdn-sg-xz01.cqiqiqi.top
+  port: 8443
+  udp: true
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  skip-cert-verify: false
+  sni: cdn-sg-xz01.cqiqiqi.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜57｜🇦🇺 VIP²澳大利亚02-8.0x |原生IP
+  type: anytls
+  server: cdn-alice-03-ao.catchu.top
+  port: 443
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  udp: true
+  sni: cdn-alice-03-ao.catchu.top
+- name: 链式｜58｜🇹🇭 泰国01-2.0x |AWS
+  type: tuic
+  server: cdn-sg-xz02.blackhhh.top
+  port: 443
+  udp: true
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  skip-cert-verify: false
+  sni: cdn-sg-xz02.blackhhh.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜59｜🇹🇭 VIP²泰国02-8.0x |原生IP
+  type: anytls
+  server: dash-hk-alice53.blackhhh.top
+  port: 443
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  udp: true
+  sni: dash-hk-alice53.blackhhh.top
+- name: 链式｜60｜🇺🇦 乌克兰01-2.0x |AWS
+  type: tuic
+  server: cdn-sg-xz01.cqiqiqi.top
+  port: 24443
+  udp: true
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  skip-cert-verify: false
+  sni: cdn-sg-xz01.cqiqiqi.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜61｜🇺🇦 乌克兰02-15x |透传
+  type: ss
+  server: dn.yhjust.top
+  port: 25003
+  cipher: aes-128-gcm
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  udp: true
+- name: 链式｜62｜🇺🇦 VIP²乌克兰02-8.0x |原生IP
+  type: anytls
+  server: cdn-alice-06-w.chovyqi.top
+  port: 443
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  udp: true
+  sni: cdn-alice-06-w.chovyqi.top
+- name: 链式｜63｜🇺🇦 VIP²乌克兰03-8.0x |原生IP
+  type: tuic
+  server: up-hk-alice-47.chovyqi.top
+  port: 443
+  udp: true
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  skip-cert-verify: false
+  sni: up-hk-alice-47.chovyqi.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜64｜🇲🇪🇽 VIP²墨西哥01-8.0x
+  type: anytls
+  server: cdn-hk-ali-45.dtddpol.top
+  port: 443
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  udp: true
+  sni: cdn-hk-ali-45.dtddpol.top
+- name: 链式｜65｜🇮🇩 印度尼西亚01-2.0x |AWS
+  type: tuic
+  server: cdn-sg-xz02.blackhhh.top
+  port: 8443
+  udp: true
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  skip-cert-verify: false
+  sni: cdn-sg-xz02.blackhhh.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜66｜🇨🇦 加拿大01-2.0x |AWS
+  type: tuic
+  server: cdn-xz-jp01.blackhhh.top
+  port: 443
+  udp: true
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  skip-cert-verify: false
+  sni: cdn-xz-jp01.blackhhh.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜67｜🇧🇷 巴西01-2.0x |AWS
+  type: tuic
+  server: cdn-xz-jp01.blackhhh.top
+  port: 8443
+  udp: true
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  skip-cert-verify: false
+  sni: cdn-xz-jp01.blackhhh.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜68｜🇨🇱 智利01-2.0x |AWS
+  type: tuic
+  server: cdn-xz-jp01.blackhhh.top
+  port: 10443
+  udp: true
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  skip-cert-verify: false
+  sni: cdn-xz-jp01.blackhhh.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜69｜🇵🇭 菲律宾01-2.0x |AWS
+  type: tuic
+  server: cdn-xz-jp02.blackhhh.top
+  port: 443
+  udp: true
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  skip-cert-verify: false
+  sni: cdn-xz-jp02.blackhhh.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜70｜🇵🇭 VIP²菲律宾02-8.0x|原生IP
+  type: anytls
+  server: cdn-alice-02-f.catchu.top
+  port: 443
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  udp: true
+  sni: cdn-alice-02-f.catchu.top
+- name: 链式｜71｜🇨🇭 瑞士01-2.0x |AWS
+  type: tuic
+  server: cdn-xz-jp02.blackhhh.top
+  port: 8443
+  udp: true
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  skip-cert-verify: false
+  sni: cdn-xz-jp02.blackhhh.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜72｜🇹🇷 VIP²土耳其02-8.0x
+  type: anytls
+  server: cdn-alice-04-tu.catchu.top
+  port: 443
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  udp: true
+  sni: cdn-alice-04-tu.catchu.top
+- name: 链式｜73｜🇭🇰 香港01-1.0x |移动|家宽 Ⅲ
+  type: tuic
+  server: cdn-hkt-sy02.biubiuca.top
+  port: 443
+  udp: true
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  skip-cert-verify: false
+  sni: cdn-hkt-sy02.biubiuca.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜74｜🇭🇰 香港02-1.0x |移动|家宽 Ⅲ
+  type: tuic
+  server: cdn-hkt-sy02.biubiuca.top
+  port: 8443
+  udp: true
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  skip-cert-verify: false
+  sni: cdn-hkt-sy02.biubiuca.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜75｜🇭🇰 香港03-1.0x |移动|家宽
+  type: tuic
+  server: cdn-hkt-sy01.behindkkk.top
+  port: 443
+  udp: true
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  skip-cert-verify: false
+  sni: cdn-hkt-sy01.behindkkk.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: 链式｜76｜🇭🇰 香港04-1.0x |移动|家宽
+  type: tuic
+  server: cdn-hkt-sy01.behindkkk.top
+  port: 8443
+  udp: true
+  uuid: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  password: 6fadd87f-4393-4d35-a840-0d99b5b10592
+  skip-cert-verify: false
+  sni: cdn-hkt-sy01.behindkkk.top
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-relay-mode: native
+- name: SOCKS5落地
+  type: socks5
+  server: 12.104.1.159
+  port: 15949
+  username: er0AsKII9M
+  password: PgewT7AIjh
+  udp: false
+  dialer-proxy: 链式代理
+proxy-groups:
+- name: 出口选择
+  type: select
+  proxies:
+  - SOCKS5落地
+  - 链式代理
+- name: 链式代理
+  type: select
+  proxies:
+  - 链式｜1｜剩余流量：1000 GB
+  - 链式｜2｜距离下次重置剩余：31 天
+  - 链式｜3｜套餐到期：2027-01-15
+  - 链式｜4｜海外集中站
+  - 链式｜5｜请每日清晨·更新一次订阅
+  - 链式｜6｜🇹🇼 VIP²台湾01-1.0x |移联|家宽Ⅱ
+  - 链式｜7｜🇹🇼 VIP¹台湾01-1.0x |移联|家宽|XHTTP
+  - 链式｜8｜🇹🇼 台湾04-1.0x |移联|家宽
+  - 链式｜9｜🇹🇼 VIP³台湾02-1.0x |移联|家宽
+  - 链式｜10｜🇹🇼 台湾03-1.0x |移联|家宽
+  - 链式｜11｜🇹🇼 VIP²台湾04-2.0x |AWS|静态Ⅰ
+  - 链式｜12｜🇹🇼 VIP²台湾05-8.0x |电联|家宽Ⅱ-Ⅲ
+  - 链式｜13｜🇹🇼 VIP¹台湾06-15x |透传
+  - 链式｜14｜🇭🇰 VIP³香港01-5.0x |待修复
+  - 链式｜15｜🇭🇰 VIP²香港06-5.0x |移动·优化Ⅰ
+  - 链式｜16｜🇭🇰 VIP²香港07-8.0x |电联Ⅱ-Ⅱ
+  - 链式｜17｜🇭🇰 VIP²香港08-8.0x |三网|家宽Ⅱ
+  - 链式｜18｜🇭🇰 VIP²香港09-8.0x |电联Ⅱ-Ⅲ
+  - 链式｜19｜🇭🇰 VIP³香港12-18x |三网·优化|Ⅳ
+  - 链式｜20｜🇭🇰 VIP¹香港12-15x |透传
+  - 链式｜21｜🇭🇰 VIP¹香港13-15x |低限制
+  - 链式｜22｜🇯🇵 VIP³日本02-5.0x |待修复
+  - 链式｜23｜🇯🇵 VIP²日本05-2.0x |移联
+  - 链式｜24｜🇯🇵 VIP¹日本06-3.0x |AWS Ⅲ
+  - 链式｜25｜🇯🇵 VIP¹日本06-3.0x |AWS Ⅳ
+  - 链式｜26｜🇯🇵 VIP³日本09-8.0x |三网 Ⅱ
+  - 链式｜27｜🇯🇵 VIP³日本14-35x |三网·优化
+  - 链式｜28｜🇯🇵 VIP¹日本15-15x |透传
+  - 链式｜29｜🇸🇬 VIP³新加坡02-5.0x |待修复 Ⅲ
+  - 链式｜30｜🇸🇬 VIP²新加坡03-3.0x |AWS Ⅳ
+  - 链式｜31｜🇸🇬 VIP²新加坡03-3.0x |AWS Ⅴ
+  - 链式｜32｜🇸🇬 VIP²新加坡06-8.0x |电联 Ⅲ
+  - 链式｜33｜🇸🇬 VIP²新加坡07-8.0x |三网
+  - 链式｜34｜🇸🇬 VIP³新加坡08-18x |三网·优化
+  - 链式｜35｜🇸🇬 VIP¹新加坡11-15x |透传
+  - 链式｜36｜🇰🇷 VIP²韩国02-4.5x |AWS|家宽
+  - 链式｜37｜🇰🇷 VIP²韩国03-8.0x |家宽Ⅰ
+  - 链式｜38｜🇰🇷 VIP³韩国01-4.5x |AWS|家宽
+  - 链式｜39｜🇰🇷 VIP³韩国02-8.0x |家宽
+  - 链式｜40｜🇰🇷 VIP³韩国03-8.0x |家宽
+  - 链式｜41｜🇺🇸 VIP²美国02-5.0x |三网
+  - 链式｜42｜🇺🇸 VIP²美国05-8.0x |三网·优化
+  - 链式｜43｜🇺🇸 VIP³美国01-5.0x |三网
+  - 链式｜44｜🇺🇸 VIP³美国03-8.0x |三网·优化 Ⅳ
+  - 链式｜45｜🇺🇸 VIP¹美国08-15x |透传
+  - 链式｜46｜🇩🇪 VIP²德国02-3.5x |三网 Ⅲ
+  - 链式｜47｜🇬🇧 VIP¹英国02-3.5x |三网
+  - 链式｜48｜🇫🇷 法国01-2.0x |AWS
+  - 链式｜49｜🇳🇬 尼日利亚01-2.0x |AWS
+  - 链式｜50｜🇮🇳 印度01-2.0x |AWS
+  - 链式｜51｜🇮🇳 印度02-15x |透传
+  - 链式｜52｜🇮🇳 VIP²印度03-8.0x |原生IP
+  - 链式｜53｜🇻🇳 越南01-2.0x |AWS
+  - 链式｜54｜🇷🇺 俄罗斯01-2.0x |AWS
+  - 链式｜55｜🇲🇾 马来西亚01-2.0x |AWS
+  - 链式｜56｜🇦🇺 澳大利亚01-2.0x |AWS
+  - 链式｜57｜🇦🇺 VIP²澳大利亚02-8.0x |原生IP
+  - 链式｜58｜🇹🇭 泰国01-2.0x |AWS
+  - 链式｜59｜🇹🇭 VIP²泰国02-8.0x |原生IP
+  - 链式｜60｜🇺🇦 乌克兰01-2.0x |AWS
+  - 链式｜61｜🇺🇦 乌克兰02-15x |透传
+  - 链式｜62｜🇺🇦 VIP²乌克兰02-8.0x |原生IP
+  - 链式｜63｜🇺🇦 VIP²乌克兰03-8.0x |原生IP
+  - 链式｜64｜🇲🇪🇽 VIP²墨西哥01-8.0x
+  - 链式｜65｜🇮🇩 印度尼西亚01-2.0x |AWS
+  - 链式｜66｜🇨🇦 加拿大01-2.0x |AWS
+  - 链式｜67｜🇧🇷 巴西01-2.0x |AWS
+  - 链式｜68｜🇨🇱 智利01-2.0x |AWS
+  - 链式｜69｜🇵🇭 菲律宾01-2.0x |AWS
+  - 链式｜70｜🇵🇭 VIP²菲律宾02-8.0x|原生IP
+  - 链式｜71｜🇨🇭 瑞士01-2.0x |AWS
+  - 链式｜72｜🇹🇷 VIP²土耳其02-8.0x
+  - 链式｜73｜🇭🇰 香港01-1.0x |移动|家宽 Ⅲ
+  - 链式｜74｜🇭🇰 香港02-1.0x |移动|家宽 Ⅲ
+  - 链式｜75｜🇭🇰 香港03-1.0x |移动|家宽
+  - 链式｜76｜🇭🇰 香港04-1.0x |移动|家宽
+rules:
+- IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+- IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+- IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+- IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+- AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
+- MATCH,出口选择
