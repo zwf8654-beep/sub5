@@ -1,0 +1,838 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+external-controller: 127.0.0.1:9090
+dns:
+  cache-algorithm: arc
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  direct-nameserver:
+  - https://doh.pub/dns-query
+  - https://dns.alidns.com/dns-query
+  direct-nameserver-follow-policy: false
+  enable: true
+  enhanced-mode: fake-ip
+  fake-ip-filter:
+  - '*.lan'
+  - '*.local'
+  - '*.direct'
+  - '*.localhost'
+  - time.*.com
+  - ntp.*.com
+  - time.*.gov
+  - time.*.apple.com
+  - time.windows.com
+  - time.nist.gov
+  - +.pool.ntp.org
+  - '*.msftconnecttest.com'
+  - '*.msftncsi.com'
+  - localhost.ptlogin2.qq.com
+  - '*.cmpassport.com'
+  - '*.mcdn.bilivideo.cn'
+  - '*.battlenet.com.cn'
+  - +.wotgame.cn
+  - +.wggames.cn
+  - +.wowsgame.cn
+  - id6.me
+  - lens.l.google.com
+  - captive.apple.com
+  - connectivitycheck.gstatic.com
+  fake-ip-range: 198.18.0.1/16
+  ipv6: false
+  nameserver:
+  - https://dns.cloudflare.com/dns-query#节点选择
+  - https://dns.google/dns-query#节点选择
+  nameserver-policy:
+    rule-set:category-ads-all,awavenue-ads: rcode://success
+    rule-set:cn:
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
+  prefer-h3: false
+  proxy-server-nameserver:
+  - https://dns.alidns.com/dns-query
+  - https://doh.pub/dns-query
+  respect-rules: true
+  use-system-hosts: false
+find-process-mode: strict
+geo-auto-update: false
+geox-url:
+  asn: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/GeoLite2-ASN.mmdb
+ipv6: false
+keep-alive-idle: 600
+keep-alive-interval: 600
+ntp:
+  enable: true
+  interval: 30
+  port: 123
+  server: time.apple.com
+  write-to-system: false
+profile:
+  store-fake-ip: true
+  store-selected: true
+rule-providers:
+  apple-cn:
+    behavior: domain
+    format: mrs
+    interval: 86400
+    path: ./ruleset/apple-cn.mrs
+    type: http
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple-cn.mrs
+  awavenue-ads:
+    behavior: domain
+    format: mrs
+    interval: 86400
+    path: ./ruleset/awavenue-ads.mrs
+    type: http
+    url: https://cdn.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@main/Filters/AWAvenue-Ads-Rule-Clash.mrs
+  category-ads-all:
+    behavior: domain
+    format: mrs
+    interval: 86400
+    path: ./ruleset/category-ads-all.mrs
+    type: http
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ads-all.mrs
+  cn:
+    behavior: domain
+    format: mrs
+    interval: 86400
+    path: ./ruleset/cn.mrs
+    type: http
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cn.mrs
+  cn-ip:
+    behavior: ipcidr
+    format: mrs
+    interval: 86400
+    path: ./ruleset/cn-ip.mrs
+    type: http
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/cn.mrs
+  google:
+    behavior: domain
+    format: mrs
+    interval: 86400
+    path: ./ruleset/google.mrs
+    type: http
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/google.mrs
+  microsoft@cn:
+    behavior: domain
+    format: mrs
+    interval: 86400
+    path: ./ruleset/microsoft@cn.mrs
+    type: http
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft@cn.mrs
+  overseas-ai:
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./ruleset/overseas-ai.list
+    type: http
+    url: https://raw.githubusercontent.com/viewer12/OverseasAI.list/main/rule/Clash/OverseasAI/OverseasAI.list
+  private:
+    behavior: domain
+    format: mrs
+    interval: 86400
+    path: ./ruleset/private.mrs
+    type: http
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/private.mrs
+  steam@cn:
+    behavior: domain
+    format: mrs
+    interval: 86400
+    path: ./ruleset/steam@cn.mrs
+    type: http
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/steam@cn.mrs
+  tiktok:
+    behavior: domain
+    format: mrs
+    interval: 86400
+    path: ./ruleset/tiktok.mrs
+    type: http
+    url: https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/tiktok.mrs
+sniffer:
+  enable: true
+  force-dns-mapping: true
+  override-destination: true
+  parse-pure-ip: true
+  skip-domain:
+  - Mijia Cloud
+  - +.push.apple.com
+  - +.apple.com
+  - +.stun.*.*
+  sniff:
+    HTTP:
+      override-destination: true
+      ports:
+      - 80
+      - 8080-8880
+    QUIC:
+      ports:
+      - 443
+      - 8443
+    TLS:
+      ports:
+      - 443
+      - 8443
+tcp-concurrent: true
+tun:
+  auto-detect-interface: true
+  auto-route: true
+  dns-hijack:
+  - any:53
+  - tcp://any:53
+  enable: false
+  stack: gvisor
+  strict-route: false
+unified-delay: true
+proxies:
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 🇦🇱 剩余流量：1006.14 GB
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: 0_UOGGSOr0NZqCA-nQo-Ct0MjQPfghmBL_sh6XU5pW8
+    short-id: 4db66a41ea43c253
+    support-x25519mlkem768: true
+  server: us1.oh-node.com
+  servername: download-porter.hoyoverse.com
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: a0aadeb6-76e7-450c-a89e-eb74e27ab191
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 🇦🇱 套餐到期：2027-01-16
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: 0_UOGGSOr0NZqCA-nQo-Ct0MjQPfghmBL_sh6XU5pW8
+    short-id: 4db66a41ea43c253
+    support-x25519mlkem768: true
+  server: us1.oh-node.com
+  servername: download-porter.hoyoverse.com
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: a0aadeb6-76e7-450c-a89e-eb74e27ab191
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 海外集中站
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: 0_UOGGSOr0NZqCA-nQo-Ct0MjQPfghmBL_sh6XU5pW8
+    short-id: 4db66a41ea43c253
+    support-x25519mlkem768: true
+  server: us1.oh-node.com
+  servername: download-porter.hoyoverse.com
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: a0aadeb6-76e7-450c-a89e-eb74e27ab191
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 🇺🇸United States 01
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: 0_UOGGSOr0NZqCA-nQo-Ct0MjQPfghmBL_sh6XU5pW8
+    short-id: 4db66a41ea43c253
+    support-x25519mlkem768: true
+  server: us1.oh-node.com
+  servername: download-porter.hoyoverse.com
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: a0aadeb6-76e7-450c-a89e-eb74e27ab191
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 🇺🇸United States 02
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: w5egR8fKNXrEJns2AfwStSzRQ9yHY_invtW7tnqm8Dk
+    short-id: 4db66a41ea43c253
+    support-x25519mlkem768: true
+  server: us2.oh-node.com
+  servername: download-porter.hoyoverse.com
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: a0aadeb6-76e7-450c-a89e-eb74e27ab191
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 🇺🇸United States 03
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: Xxlyh5wfeoNPedBBkb8Sq8rjGEwmNHfE-sVyU7pJEnA
+    short-id: 4db66a41ea43c253
+    support-x25519mlkem768: true
+  server: us3.oh-node.com
+  servername: download-porter.hoyoverse.com
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: a0aadeb6-76e7-450c-a89e-eb74e27ab191
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 🇺🇸United States 04
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: zyuUbkfNG5nWHUVIVjGCCYIs85gKcxho6vmHKXVMIWA
+    short-id: 4db66a41ea43c253
+    support-x25519mlkem768: true
+  server: us4.oh-node.com
+  servername: download-porter.hoyoverse.com
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: a0aadeb6-76e7-450c-a89e-eb74e27ab191
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 🇲🇾Malaysia 01
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: PJjtKzpZHwxP7GD1fq_UkdWgHaW4IenVRcZuZEgMmmQ
+    short-id: 4db66a41ea43c253
+    support-x25519mlkem768: true
+  server: my1.oh-node.com
+  servername: www.setel.com
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: a0aadeb6-76e7-450c-a89e-eb74e27ab191
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 🇲🇾Malaysia 02
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: R6q8qhMxgq3ynJPUgudaRkcDXj0qgoc_UU1N0SWGLwM
+    short-id: 4db66a41ea43c253
+    support-x25519mlkem768: true
+  server: my2.oh-node.com
+  servername: www.setel.com
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: a0aadeb6-76e7-450c-a89e-eb74e27ab191
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 🇸🇬Singapore 01
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: vUhHTgZiXSho6Nv84w_JZW7Mo7XjJr0TsOBf19Dpols
+    short-id: 4db66a41ea43c253
+    support-x25519mlkem768: true
+  server: sg1.oh-node.com
+  servername: sg-hyp-api.hoyoverse.com
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: a0aadeb6-76e7-450c-a89e-eb74e27ab191
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 🇸🇬Singapore 02
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: Oh-r_LCdfRhSzm9zQEv-0jMO57hebZJzOmSTTGveh2c
+    short-id: 4db66a41ea43c253
+    support-x25519mlkem768: true
+  server: sg2.oh-node.com
+  servername: sg-hyp-api.hoyoverse.com
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: a0aadeb6-76e7-450c-a89e-eb74e27ab191
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 🇸🇬Singapore 03
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: kEB6pxifWUD0HpIyATtcDxthaQLkheek46bkIxPyDV0
+    short-id: 4db66a41ea43c253
+    support-x25519mlkem768: true
+  server: sg3.oh-node.com
+  servername: mms.vod.susercontent.com
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: a0aadeb6-76e7-450c-a89e-eb74e27ab191
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 🇸🇬Singapore 04
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: 1PreFAh7nw0pDyzGHhWHaxnWHrRYIRv0rSXDpI90JV0
+    short-id: 4db66a41ea43c253
+    support-x25519mlkem768: true
+  server: sg4.oh-node.com
+  servername: mms.vod.susercontent.com
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: a0aadeb6-76e7-450c-a89e-eb74e27ab191
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 🇯🇵Japan 01
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: 0gYZJnHAz7yMRQjZH5Twd9ETHfKjzQimUgbzb1yLlhM
+    short-id: 4db66a41ea43c253
+    support-x25519mlkem768: true
+  server: jp1.oh-node.com
+  servername: www.capcom.co.jp
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: a0aadeb6-76e7-450c-a89e-eb74e27ab191
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 🇯🇵Japan 02
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: 3yorIs_psiYbIeESwMdne5mPe2JVzeNOpDa2IJxQ-Es
+    short-id: 4db66a41ea43c253
+    support-x25519mlkem768: true
+  server: jp2.oh-node.com
+  servername: www.capcom.co.jp
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: a0aadeb6-76e7-450c-a89e-eb74e27ab191
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 🇯🇵Japan 03
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: HtrHyKJvjeh9xNVlNXidqFra8n_DhlL8EGu4ERst8QI
+    short-id: 4db66a41ea43c253
+    support-x25519mlkem768: true
+  server: jp3.oh-node.com
+  servername: www.bandainamcoent.co.jp
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: a0aadeb6-76e7-450c-a89e-eb74e27ab191
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 🇯🇵Japan 04
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: qkSw1mYeebLzLGFAxnSu0CuNaSQXdhR-doksZoqEniA
+    short-id: 4db66a41ea43c253
+    support-x25519mlkem768: true
+  server: jp4.oh-node.com
+  servername: www.bandainamcoent.co.jp
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: a0aadeb6-76e7-450c-a89e-eb74e27ab191
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 🇰🇷Korea 01
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: 7wI0UsM_xv7YfQ1yfBRVEaSpegvoGZeCzPgz_4kmDxY
+    short-id: 4db66a41ea43c253
+    support-x25519mlkem768: true
+  server: kr1.oh-node.com
+  servername: www.coway.com
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: a0aadeb6-76e7-450c-a89e-eb74e27ab191
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 🇰🇷Korea 02
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: 6pZxjabeHoyJlsc2cP3Q5YK7G0bIOQwzWFyiarbUQXc
+    short-id: 4db66a41ea43c253
+    support-x25519mlkem768: true
+  server: kr2.oh-node.com
+  servername: www.coway.com
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: a0aadeb6-76e7-450c-a89e-eb74e27ab191
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 🇳🇱Netherlands 01
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: AFQAIB5u9Uu6nf9fkP1BdcSHivSuUv97l4FH-LoFYgw
+    short-id: 4db66a41ea43c253
+    support-x25519mlkem768: true
+  server: nl1.oh-node.com
+  servername: www.philips.com
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: a0aadeb6-76e7-450c-a89e-eb74e27ab191
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 🇳🇱Netherlands 02
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: Ncb78PVwvwU2tB1eiOlJd0ZCG2CbqG7-dPIHztlq2yM
+    short-id: 4db66a41ea43c253
+    support-x25519mlkem768: true
+  server: nl2.oh-node.com
+  servername: www.philips.com
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: a0aadeb6-76e7-450c-a89e-eb74e27ab191
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 🇬🇧United Kingdom 01
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: WXKNF5XZXBoydtaffIr0kjrYwoE0qOnqmU6A-Ix1lXI
+    short-id: 4db66a41ea43c253
+    support-x25519mlkem768: true
+  server: uk1.oh-node.com
+  servername: www.bp.com
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: a0aadeb6-76e7-450c-a89e-eb74e27ab191
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 🇬🇧United Kingdom 02
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: QdYs12kmf0mAXNOEPgMpLN5dbZUlgvRK2zCqynOmqBk
+    short-id: 4db66a41ea43c253
+    support-x25519mlkem768: true
+  server: uk2.oh-node.com
+  servername: www.bp.com
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: a0aadeb6-76e7-450c-a89e-eb74e27ab191
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 🇭🇰Hong Kong 03
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: zV4Sja0iajpdzkR1iBMbI7RRWL2nlpgwGOtirQSG-zc
+    short-id: 4db66a41ea43c253
+    support-x25519mlkem768: true
+  server: hk3.oh-node.com
+  servername: hk4e-launcher-static.hoyoverse.com
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: a0aadeb6-76e7-450c-a89e-eb74e27ab191
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 🇭🇰Hong Kong 04
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: KhRbgahSFqlPKB6QNp9QYb4oXMy2SIgi440tm6iFZHA
+    short-id: 4db66a41ea43c253
+    support-x25519mlkem768: true
+  server: hk4.oh-node.com
+  servername: hk4e-launcher-static.hoyoverse.com
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: a0aadeb6-76e7-450c-a89e-eb74e27ab191
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 🇭🇰Hong Kong 05
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: fowOEe6gm6S6hK_qnsR8WozN5p0KcMXj3XO-HstwqDE
+    short-id: 4db66a41ea43c253
+    support-x25519mlkem768: true
+  server: hk5.oh-node.com
+  servername: api.watsons.com.hk
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: a0aadeb6-76e7-450c-a89e-eb74e27ab191
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 🇭🇰Hong Kong 06
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: SGUc1-48x12C0P2qBBh6K1ii6GhPLPoL7eY3Lt6A0mI
+    short-id: 4db66a41ea43c253
+    support-x25519mlkem768: true
+  server: hk6.oh-node.com
+  servername: api.watsons.com.hk
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: a0aadeb6-76e7-450c-a89e-eb74e27ab191
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 🇹🇼Taiwan 03
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: JE82iOR_U_H7ffxJ5yfoxXeRkMlE-aVu1wxR7n6jrVM
+    short-id: 4db66a41ea43c253
+    support-x25519mlkem768: true
+  server: tw3.oh-node.com
+  servername: dlcdnets.asus.com
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: a0aadeb6-76e7-450c-a89e-eb74e27ab191
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 🇹🇼Taiwan 04
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: IqsN_cPeCP6oEXtYQMMWBiUim-r9lxq7YGj_mE3992g
+    short-id: 4db66a41ea43c253
+    support-x25519mlkem768: true
+  server: tw4.oh-node.com
+  servername: dlcdnets.asus.com
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: a0aadeb6-76e7-450c-a89e-eb74e27ab191
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 🇩🇪Germany 01
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: aEAdhhksLgyI_GWf7l_ES5hMZhigMAIWBn9emSXdaHc
+    short-id: 4db66a41ea43c253
+    support-x25519mlkem768: true
+  server: de1.oh-node.com
+  servername: www.siemens.com
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: a0aadeb6-76e7-450c-a89e-eb74e27ab191
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 🇩🇪Germany 02
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: JH9UnU0LFCDS3Q8zR7dhQDYrQ4iZGDgDB-sQcQ1q-kA
+    short-id: 4db66a41ea43c253
+    support-x25519mlkem768: true
+  server: de2.oh-node.com
+  servername: www.siemens.com
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: a0aadeb6-76e7-450c-a89e-eb74e27ab191
+proxy-groups:
+- name: 节点选择
+  type: select
+  proxies:
+  - 自动选择
+  - DIRECT
+  - 🇦🇱 剩余流量：1006.14 GB
+  - 🇦🇱 套餐到期：2027-01-16
+  - 海外集中站
+  - 🇺🇸United States 01
+  - 🇺🇸United States 02
+  - 🇺🇸United States 03
+  - 🇺🇸United States 04
+  - 🇲🇾Malaysia 01
+  - 🇲🇾Malaysia 02
+  - 🇸🇬Singapore 01
+  - 🇸🇬Singapore 02
+  - 🇸🇬Singapore 03
+  - 🇸🇬Singapore 04
+  - 🇯🇵Japan 01
+  - 🇯🇵Japan 02
+  - 🇯🇵Japan 03
+  - 🇯🇵Japan 04
+  - 🇰🇷Korea 01
+  - 🇰🇷Korea 02
+  - 🇳🇱Netherlands 01
+  - 🇳🇱Netherlands 02
+  - 🇬🇧United Kingdom 01
+  - 🇬🇧United Kingdom 02
+  - 🇭🇰Hong Kong 03
+  - 🇭🇰Hong Kong 04
+  - 🇭🇰Hong Kong 05
+  - 🇭🇰Hong Kong 06
+  - 🇹🇼Taiwan 03
+  - 🇹🇼Taiwan 04
+  - 🇩🇪Germany 01
+  - 🇩🇪Germany 02
+- name: 自动选择
+  type: url-test
+  proxies:
+  - 🇦🇱 剩余流量：1006.14 GB
+  - 🇦🇱 套餐到期：2027-01-16
+  - 海外集中站
+  - 🇺🇸United States 01
+  - 🇺🇸United States 02
+  - 🇺🇸United States 03
+  - 🇺🇸United States 04
+  - 🇲🇾Malaysia 01
+  - 🇲🇾Malaysia 02
+  - 🇸🇬Singapore 01
+  - 🇸🇬Singapore 02
+  - 🇸🇬Singapore 03
+  - 🇸🇬Singapore 04
+  - 🇯🇵Japan 01
+  - 🇯🇵Japan 02
+  - 🇯🇵Japan 03
+  - 🇯🇵Japan 04
+  - 🇰🇷Korea 01
+  - 🇰🇷Korea 02
+  - 🇳🇱Netherlands 01
+  - 🇳🇱Netherlands 02
+  - 🇬🇧United Kingdom 01
+  - 🇬🇧United Kingdom 02
+  - 🇭🇰Hong Kong 03
+  - 🇭🇰Hong Kong 04
+  - 🇭🇰Hong Kong 05
+  - 🇭🇰Hong Kong 06
+  - 🇹🇼Taiwan 03
+  - 🇹🇼Taiwan 04
+  - 🇩🇪Germany 01
+  - 🇩🇪Germany 02
+  url: http://cp.cloudflare.com/generate_204
+  interval: 300
+  exclude-filter: \[Home\]
+  exclude-type: direct,reject
+  expected-status: '204'
+  hidden: true
+  lazy: true
+  max-failed-times: 3
+  timeout: 2000
+  tolerance: 50
+rules:
+- DOMAIN,m1.tohno-3.top,DIRECT
+- RULE-SET,private,DIRECT
+- IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+- IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+- IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+- IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+- IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+- IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
+- IP-CIDR6,::1/128,DIRECT,no-resolve
+- IP-CIDR6,fc00::/7,DIRECT,no-resolve
+- IP-CIDR6,fe80::/10,DIRECT,no-resolve
+- RULE-SET,awavenue-ads,REJECT
+- RULE-SET,category-ads-all,REJECT
+- DOMAIN-SUFFIX,trace.qq.com,REJECT
+- DOMAIN-SUFFIX,beacon.qq.com,REJECT
+- DOMAIN-SUFFIX,report.qq.com,REJECT
+- DOMAIN-SUFFIX,pingtas.qq.com,REJECT
+- DOMAIN-SUFFIX,pingtcss.qq.com,REJECT
+- DOMAIN-SUFFIX,stats.g.qq.com,REJECT
+- DOMAIN-SUFFIX,isdspeed.qq.com,REJECT
+- DOMAIN-SUFFIX,tp.linksgo.qq.com,REJECT
+- DOMAIN-SUFFIX,webpush.wx.qq.com,REJECT
+- DOMAIN-SUFFIX,mi.gdt.qq.com,REJECT
+- DOMAIN-SUFFIX,t.gdt.qq.com,REJECT
+- DOMAIN-SUFFIX,e.qq.com,REJECT
+- DOMAIN-SUFFIX,l.qq.com,REJECT
+- DOMAIN-SUFFIX,btrace.qq.com,REJECT
+- DOMAIN-SUFFIX,gdt.qq.com,REJECT
+- DOMAIN-SUFFIX,pgdt.gtimg.cn,REJECT
+- DOMAIN-SUFFIX,adsmind.gdtimg.com,REJECT
+- RULE-SET,overseas-ai,节点选择
+- DOMAIN-SUFFIX,googleapis.cn,节点选择
+- DOMAIN-SUFFIX,google.cn,节点选择
+- DOMAIN-SUFFIX,xn--ngstr-lra8j.com,节点选择
+- RULE-SET,google,节点选择
+- RULE-SET,tiktok,节点选择
+- RULE-SET,steam@cn,DIRECT
+- RULE-SET,apple-cn,DIRECT
+- RULE-SET,microsoft@cn,DIRECT
+- RULE-SET,cn,DIRECT
+- RULE-SET,cn-ip,DIRECT,no-resolve
+- MATCH,节点选择
