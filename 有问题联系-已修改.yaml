@@ -1,0 +1,1360 @@
+allow-lan: true
+bind-address: '*'
+dns:
+    default-nameserver:
+        - 223.5.5.5
+        - 119.29.29.29
+    direct-nameserver:
+        - udp://119.29.29.29:53#DIRECT
+        - udp://223.5.5.5:53#DIRECT
+    direct-nameserver-follow-policy: false
+    enable: true
+    enhanced-mode: fake-ip
+    fake-ip-filter:
+        - '*.lan'
+        - '*.local'
+        - '*.localhost'
+        - '*.test'
+        - localhost.ptlogin2.qq.com
+        - +.stun.*.*
+        - +.stun.*.*.*
+        - +.stun.*.*.*.*
+        - lens.l.google.com
+        - '*.srv.nintendo.net'
+        - +.stun.playstation.net
+        - xbox.*.*.microsoft.com
+        - '*.*.xboxlive.com'
+        - +.msftncsi.com
+        - +.msftconnecttest.com
+        - localhost
+        - +.localhost
+        - +.lan
+        - +.local
+        - +.home.arpa
+        - +.arpa
+        - geosite:private
+        - +.nyyen.com
+        - +.nvenix.sbs
+        - +.tgnb.uk
+        - +.luneza.cc
+    fake-ip-range: 198.18.0.1/16
+    ipv6: true
+    listen: 127.0.0.1:2053
+    nameserver:
+        - udp://1.1.1.1:53#nvenix
+        - udp://8.8.8.8:53#nvenix
+    nameserver-policy:
+        +.anthropic.com:
+            - udp://1.1.1.1:53#nvenix
+            - udp://8.8.8.8:53#nvenix
+        +.arpa:
+            - system
+        +.chatgpt.com:
+            - udp://1.1.1.1:53#nvenix
+            - udp://8.8.8.8:53#nvenix
+        +.facebook.com:
+            - udp://1.1.1.1:53#nvenix
+            - udp://8.8.8.8:53#nvenix
+        +.github.com:
+            - udp://1.1.1.1:53#nvenix
+            - udp://8.8.8.8:53#nvenix
+        +.githubusercontent.com:
+            - udp://1.1.1.1:53#nvenix
+            - udp://8.8.8.8:53#nvenix
+        +.google.com:
+            - udp://1.1.1.1:53#nvenix
+            - udp://8.8.8.8:53#nvenix
+        +.googleapis.cn:
+            - udp://1.1.1.1:53#nvenix
+            - udp://8.8.8.8:53#nvenix
+        +.googleapis.com:
+            - udp://1.1.1.1:53#nvenix
+            - udp://8.8.8.8:53#nvenix
+        +.googlevideo.com:
+            - udp://1.1.1.1:53#nvenix
+            - udp://8.8.8.8:53#nvenix
+        +.gstatic.com:
+            - udp://1.1.1.1:53#nvenix
+            - udp://8.8.8.8:53#nvenix
+        +.home.arpa:
+            - system
+        +.lan:
+            - system
+        +.local:
+            - system
+        +.localhost:
+            - system
+        +.luneza.cc:
+            - udp://119.29.29.29:53#DIRECT
+            - udp://223.5.5.5:53#DIRECT
+        +.nvenix.sbs:
+            - udp://119.29.29.29:53#DIRECT
+            - udp://223.5.5.5:53#DIRECT
+        +.nyyen.com:
+            - udp://119.29.29.29:53#DIRECT
+            - udp://223.5.5.5:53#DIRECT
+        +.openai.com:
+            - udp://1.1.1.1:53#nvenix
+            - udp://8.8.8.8:53#nvenix
+        +.tgnb.uk:
+            - udp://119.29.29.29:53#DIRECT
+            - udp://223.5.5.5:53#DIRECT
+        +.twitter.com:
+            - udp://1.1.1.1:53#nvenix
+            - udp://8.8.8.8:53#nvenix
+        +.x.com:
+            - udp://1.1.1.1:53#nvenix
+            - udp://8.8.8.8:53#nvenix
+        +.youtu.be:
+            - udp://1.1.1.1:53#nvenix
+            - udp://8.8.8.8:53#nvenix
+        +.youtube.com:
+            - udp://1.1.1.1:53#nvenix
+            - udp://8.8.8.8:53#nvenix
+        geosite:cn:
+            - udp://119.29.29.29:53#DIRECT
+            - udp://223.5.5.5:53#DIRECT
+        geosite:private:
+            - system
+        localhost:
+            - system
+    prefer-h3: false
+    proxy-server-nameserver:
+        - udp://223.5.5.5:53#DIRECT
+        - udp://119.29.29.29:53#DIRECT
+    respect-rules: true
+    use-hosts: true
+    use-system-hosts: false
+external-controller: 127.0.0.1:9090
+ipv6: true
+log-level: info
+mixed-port: 7890
+mode: rule
+proxies:
+    - name: 剩余流量：200 GB
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 40712
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: www.tesla.com
+      type: anytls
+      udp: true
+    - name: 距离下次重置剩余：31 天
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 40712
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: www.tesla.com
+      type: anytls
+      udp: true
+    - name: 套餐到期：2027-01-28
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 40712
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: www.tesla.com
+      type: anytls
+      udp: true
+    - name: ⚠️节点不通请发工单
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 40712
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: www.tesla.com
+      type: anytls
+      udp: true
+    - name: "\U0001F4E2 高倍率节点请发工单申请"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 40713
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: www.tesla.com
+      type: anytls
+      udp: true
+    - name: ⚠️节点频繁故障请发工单
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 10004
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: www.sony.com
+      type: anytls
+      udp: true
+    - name: "\U0001F4E3 TG频道｜@nvenix"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 10005
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: www.tesla.com
+      type: anytls
+      udp: true
+    - name: "海外集中站"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 10003
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: buylite.music.apple.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1ED\U0001F1F0香港｜SBV6｜三网优化×3"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 15433
+      server: 28750130dddc.china-206xswl.com
+      skip-cert-verify: true
+      sni: www.sony.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1ED\U0001F1F0香港01｜三网优化×0.5"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 10000
+      server: 154.83.91.54
+      skip-cert-verify: true
+      sni: addons.mozilla.org
+      type: anytls
+      udp: true
+    - name: "\U0001F1ED\U0001F1F0香港02｜三网优化×0.5"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 10001
+      server: 154.83.91.54
+      skip-cert-verify: true
+      sni: addons.mozilla.org
+      type: anytls
+      udp: true
+    - name: "\U0001F1ED\U0001F1F0香港03｜三网优化×0.5"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 10030
+      server: 154.83.91.54
+      skip-cert-verify: true
+      sni: addons.mozilla.org
+      type: anytls
+      udp: true
+    - name: "\U0001F1ED\U0001F1F0香港04｜三网优化×0.5｜B"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 51101
+      server: 16.162.118.157
+      skip-cert-verify: true
+      sni: addons.mozilla.org
+      type: anytls
+      udp: true
+    - name: "\U0001F1ED\U0001F1F0香港05｜三网优化×0.5｜B"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 51131
+      server: 16.162.118.157
+      skip-cert-verify: true
+      sni: addons.mozilla.org
+      type: anytls
+      udp: true
+    - name: "\U0001F1ED\U0001F1F0香港06｜三网优化×0.5｜B"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 51103
+      server: 16.162.118.157
+      skip-cert-verify: true
+      sni: addons.mozilla.org
+      type: anytls
+      udp: true
+    - name: "\U0001F1ED\U0001F1F0香港04｜移联优化×0.5｜B"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 51001
+      server: 16.162.118.157
+      skip-cert-verify: true
+      sni: addons.mozilla.org
+      type: anytls
+      udp: true
+    - name: "\U0001F1ED\U0001F1F0香港05｜移联优化×0.5｜B"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 51002
+      server: 16.162.118.157
+      skip-cert-verify: true
+      sni: addons.mozilla.org
+      type: anytls
+      udp: true
+    - name: "\U0001F1ED\U0001F1F0香港06｜移联优化×0.5｜B"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 51003
+      server: 16.162.118.157
+      skip-cert-verify: true
+      sni: addons.mozilla.org
+      type: anytls
+      udp: true
+    - name: "\U0001F1F2\U0001F1F4澳门｜SBV6｜三网优化×3"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 14189
+      server: 28750130dddc.china-206xswl.com
+      skip-cert-verify: true
+      sni: www.sony.com
+      type: anytls
+      udp: true
+    - name: 澳门｜v6×0.5｜B
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 51104
+      server: 2602:f3f2:c5:6524:6487:10cd:d65:e80c
+      skip-cert-verify: true
+      sni: www.sony.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1F2\U0001F1F4澳门01｜移动优化×0.1｜A"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 55023
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: www.microsoft.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1F2\U0001F1F4澳门02｜三网优化×0.5"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 10002
+      server: 154.83.91.54
+      skip-cert-verify: true
+      sni: www.sony.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1F2\U0001F1F4澳门02｜三网优化×0.5｜A"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 55024
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: www.sony.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1F2\U0001F1F4澳门03｜三网优化×0.5｜B"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 51109
+      server: 16.162.118.157
+      skip-cert-verify: true
+      sni: www.sony.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1F2\U0001F1F4澳门03｜移联优化×0.5｜B"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 51004
+      server: 16.162.118.157
+      skip-cert-verify: true
+      sni: www.sony.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1F2\U0001F1F4澳门03｜移联优化×0.5｜A"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 55025
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: www.sony.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1F9\U0001F1FC台湾01｜三网优化"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 10013
+      server: 154.83.91.54
+      skip-cert-verify: true
+      sni: www.sony.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1F9\U0001F1FC台湾01｜三网优化｜A"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 55026
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: www.sony.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1F9\U0001F1FC台湾02｜三网优化"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 10012
+      server: 154.83.91.54
+      skip-cert-verify: true
+      sni: www.microsoft.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1F9\U0001F1FC台湾02｜三网优化｜A"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 55027
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: www.microsoft.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1F9\U0001F1FC台湾03｜三网优化｜B"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 51105
+      server: 16.162.118.157
+      skip-cert-verify: true
+      sni: www.sony.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1F9\U0001F1FC台湾04｜三网优化｜B"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 51106
+      server: 16.162.118.157
+      skip-cert-verify: true
+      sni: www.microsoft.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1F9\U0001F1FC台湾03｜移联优化｜B"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 51005
+      server: 16.162.118.157
+      skip-cert-verify: true
+      sni: www.sony.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1F9\U0001F1FC台湾03｜移联优化｜A"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 55028
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: www.sony.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1F9\U0001F1FC台湾04｜移联优化｜B"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 51006
+      server: 16.162.118.157
+      skip-cert-verify: true
+      sni: www.microsoft.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1F9\U0001F1FC台湾04｜移联优化｜A"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 55029
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: www.microsoft.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1EF\U0001F1F5日本｜SBV6｜三网优化×3"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 48201
+      server: 28750130dddc.china-206xswl.com
+      skip-cert-verify: true
+      sni: addons.mozilla.org
+      type: anytls
+      udp: true
+    - name: "\U0001F1EF\U0001F1F5日本01｜三网优化｜A"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 55031
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: addons.mozilla.org
+      type: anytls
+      udp: true
+    - name: "\U0001F1EF\U0001F1F5日本01｜移联优化｜B"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 51220
+      server: 16.162.118.157
+      skip-cert-verify: true
+      sni: addons.mozilla.org
+      type: anytls
+      udp: true
+    - name: "\U0001F1EF\U0001F1F5日本02｜三网优化｜A"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 55032
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: www.sony.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1EF\U0001F1F5日本02｜移联优化｜B"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 51221
+      server: 16.162.118.157
+      skip-cert-verify: true
+      sni: www.sony.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1EF\U0001F1F5日本03｜三网优化｜B"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 51107
+      server: 16.162.118.157
+      skip-cert-verify: true
+      sni: addons.mozilla.org
+      type: anytls
+      udp: true
+    - name: "\U0001F1EF\U0001F1F5日本04｜三网优化｜B"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 51108
+      server: 16.162.118.157
+      skip-cert-verify: true
+      sni: www.sony.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1EF\U0001F1F5日本03｜移联优化｜B"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 51007
+      server: 16.162.118.157
+      skip-cert-verify: true
+      sni: addons.mozilla.org
+      type: anytls
+      udp: true
+    - name: "\U0001F1EF\U0001F1F5日本03｜移联优化｜A"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 55033
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: addons.mozilla.org
+      type: anytls
+      udp: true
+    - name: "\U0001F1EF\U0001F1F5日本04｜移联优化｜B"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 51008
+      server: 16.162.118.157
+      skip-cert-verify: true
+      sni: www.sony.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1EF\U0001F1F5日本04｜移联优化｜A"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 27181
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: www.sony.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1F8\U0001F1EC新加坡01｜三网优化｜A"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 55035
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: www.tesla.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1F8\U0001F1EC新加坡01｜移联优化｜B"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 51222
+      server: 16.162.118.157
+      skip-cert-verify: true
+      sni: www.tesla.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1F8\U0001F1EC新加坡02｜三网优化｜B"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 51015
+      server: 16.162.118.157
+      skip-cert-verify: true
+      sni: www.tesla.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1F8\U0001F1EC新加坡02｜移联优化｜B"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 51009
+      server: 16.162.118.157
+      skip-cert-verify: true
+      sni: www.tesla.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1F8\U0001F1EC新加坡02｜移联优化｜A"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 55036
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: www.tesla.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1FA\U0001F1F8美国｜SBV6｜三网优化×3"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 21411
+      server: 28750130dddc.china-206xswl.com
+      skip-cert-verify: true
+      sni: buylite.music.apple.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1FA\U0001F1F8美国01｜三网优化"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 10008
+      server: 154.83.91.54
+      skip-cert-verify: true
+      sni: buylite.music.apple.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1FA\U0001F1F8美国01｜三网优化｜A"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 55040
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: buylite.music.apple.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1FA\U0001F1F8美国02｜三网优化"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 10007
+      server: 154.83.91.54
+      skip-cert-verify: true
+      sni: buylite.music.apple.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1FA\U0001F1F8美国02｜三网优化｜A"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 55041
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: buylite.music.apple.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1FA\U0001F1F8美国03｜三网优化"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 21402
+      server: 154.83.91.54
+      skip-cert-verify: true
+      sni: buylite.music.apple.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1FA\U0001F1F8美国03｜三网优化｜A"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 55042
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: buylite.music.apple.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1FA\U0001F1F8美国04｜三网优化｜B"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 51111
+      server: 16.162.118.157
+      skip-cert-verify: true
+      sni: buylite.music.apple.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1FA\U0001F1F8美国05｜三网优化｜B"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 63112
+      server: 16.162.118.157
+      skip-cert-verify: true
+      sni: buylite.music.apple.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1FA\U0001F1F8美国06｜三网优化｜B"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 51113
+      server: 16.162.118.157
+      skip-cert-verify: true
+      sni: buylite.music.apple.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1FA\U0001F1F8美国04｜移联优化｜B"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 51011
+      server: 16.162.118.157
+      skip-cert-verify: true
+      sni: buylite.music.apple.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1FA\U0001F1F8美国04｜移联优化｜A"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 55043
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: buylite.music.apple.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1FA\U0001F1F8美国05｜移联优化｜B"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 51012
+      server: 16.162.118.157
+      skip-cert-verify: true
+      sni: buylite.music.apple.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1FA\U0001F1F8美国05｜移联优化｜A"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 27182
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: buylite.music.apple.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1FA\U0001F1F8美国06｜移联优化｜B"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 21412
+      server: 16.162.118.157
+      skip-cert-verify: true
+      sni: buylite.music.apple.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1FA\U0001F1F8美国06｜移联优化｜A"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 55045
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: buylite.music.apple.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1E9\U0001F1EA德国01｜三网优化"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 10016
+      server: 154.83.91.54
+      skip-cert-verify: true
+      sni: buylite.music.apple.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1E9\U0001F1EA德国01｜三网优化｜A"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 55046
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: buylite.music.apple.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1E9\U0001F1EA德国02｜三网优化｜B"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 51116
+      server: 16.162.118.157
+      skip-cert-verify: true
+      sni: buylite.music.apple.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1E9\U0001F1EA德国02｜移联优化｜B"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 51013
+      server: 16.162.118.157
+      skip-cert-verify: true
+      sni: buylite.music.apple.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1E9\U0001F1EA德国02｜移联优化｜A"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 55047
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: buylite.music.apple.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1EC\U0001F1E7英国01｜三网优化"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 10009
+      server: 154.83.91.54
+      skip-cert-verify: true
+      sni: buylite.music.apple.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1EC\U0001F1E7英国01｜三网优化｜A"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 55048
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: buylite.music.apple.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1EC\U0001F1E7英国02｜移联优化｜B"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 51014
+      server: 16.162.118.157
+      skip-cert-verify: true
+      sni: buylite.music.apple.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1EC\U0001F1E7英国02｜移联优化｜A"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 55049
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: buylite.music.apple.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1E6\U0001F1FA澳大利亚01｜三网优化"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 48704
+      server: 154.83.91.54
+      skip-cert-verify: true
+      sni: www.microsoft.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1E6\U0001F1FA澳大利亚01｜三网优化｜A"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 55050
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: www.microsoft.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1E6\U0001F1FA澳大利亚02｜三网优化｜B"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 48706
+      server: 16.162.118.157
+      skip-cert-verify: true
+      sni: www.microsoft.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1E7\U0001F1F7巴西01｜三网优化"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 48701
+      server: 154.83.91.54
+      skip-cert-verify: true
+      sni: www.microsoft.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1E7\U0001F1F7巴西01｜三网优化｜A"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 55051
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: www.microsoft.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1E7\U0001F1F7巴西02｜移联优化｜B"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 48703
+      server: 16.162.118.157
+      skip-cert-verify: true
+      sni: www.microsoft.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1E7\U0001F1F7巴西02｜移联优化｜A"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 55052
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: www.microsoft.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1F3\U0001F1F1荷兰01｜三网优化×0.1"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 10006
+      server: 154.83.91.54
+      skip-cert-verify: true
+      sni: www.sony.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1F3\U0001F1F1荷兰01｜三网优化×0.1｜A"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 55053
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: www.sony.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1F9\U0001F1F7土耳其01｜三网优化"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 10015
+      server: 154.83.91.54
+      skip-cert-verify: true
+      sni: buylite.music.apple.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1EE\U0001F1F3印度01｜三网优化"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 48707
+      server: 154.83.91.54
+      skip-cert-verify: true
+      sni: www.microsoft.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1EE\U0001F1F3印度01｜三网优化｜A"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 55055
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: www.microsoft.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1EE\U0001F1F3印度01｜移联优化｜B"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 48709
+      server: 16.162.118.157
+      skip-cert-verify: true
+      sni: www.microsoft.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1EE\U0001F1F3印度01｜移联优化｜A"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 27183
+      server: 54.254.207.38
+      skip-cert-verify: true
+      sni: www.microsoft.com
+      type: anytls
+      udp: true
+    - name: "\U0001F1F8\U0001F1EC新加坡04｜移联优化｜B"
+      password: 077beaca-d92c-4320-a3db-0346eff8bf5e
+      port: 62138
+      server: 16.162.118.157
+      skip-cert-verify: true
+      sni: www.tesla.com
+      type: anytls
+      udp: true
+proxy-groups:
+    - name: 海外集中
+      proxies:
+        - 自动选择
+        - 故障转移
+        - DIRECT
+        - 剩余流量：200 GB
+        - 距离下次重置剩余：31 天
+        - 套餐到期：2027-01-28
+        - ⚠️节点不通请发工单
+        - "\U0001F4E2 高倍率节点请发工单申请"
+        - ⚠️节点频繁故障请发工单
+        - "\U0001F4E3 TG频道｜@nvenix"
+        - "海外集中站"
+        - "\U0001F1ED\U0001F1F0香港｜SBV6｜三网优化×3"
+        - "\U0001F1ED\U0001F1F0香港01｜三网优化×0.5"
+        - "\U0001F1ED\U0001F1F0香港02｜三网优化×0.5"
+        - "\U0001F1ED\U0001F1F0香港03｜三网优化×0.5"
+        - "\U0001F1ED\U0001F1F0香港04｜三网优化×0.5｜B"
+        - "\U0001F1ED\U0001F1F0香港05｜三网优化×0.5｜B"
+        - "\U0001F1ED\U0001F1F0香港06｜三网优化×0.5｜B"
+        - "\U0001F1ED\U0001F1F0香港04｜移联优化×0.5｜B"
+        - "\U0001F1ED\U0001F1F0香港05｜移联优化×0.5｜B"
+        - "\U0001F1ED\U0001F1F0香港06｜移联优化×0.5｜B"
+        - "\U0001F1F2\U0001F1F4澳门｜SBV6｜三网优化×3"
+        - 澳门｜v6×0.5｜B
+        - "\U0001F1F2\U0001F1F4澳门01｜移动优化×0.1｜A"
+        - "\U0001F1F2\U0001F1F4澳门02｜三网优化×0.5"
+        - "\U0001F1F2\U0001F1F4澳门02｜三网优化×0.5｜A"
+        - "\U0001F1F2\U0001F1F4澳门03｜三网优化×0.5｜B"
+        - "\U0001F1F2\U0001F1F4澳门03｜移联优化×0.5｜B"
+        - "\U0001F1F2\U0001F1F4澳门03｜移联优化×0.5｜A"
+        - "\U0001F1F9\U0001F1FC台湾01｜三网优化"
+        - "\U0001F1F9\U0001F1FC台湾01｜三网优化｜A"
+        - "\U0001F1F9\U0001F1FC台湾02｜三网优化"
+        - "\U0001F1F9\U0001F1FC台湾02｜三网优化｜A"
+        - "\U0001F1F9\U0001F1FC台湾03｜三网优化｜B"
+        - "\U0001F1F9\U0001F1FC台湾04｜三网优化｜B"
+        - "\U0001F1F9\U0001F1FC台湾03｜移联优化｜B"
+        - "\U0001F1F9\U0001F1FC台湾03｜移联优化｜A"
+        - "\U0001F1F9\U0001F1FC台湾04｜移联优化｜B"
+        - "\U0001F1F9\U0001F1FC台湾04｜移联优化｜A"
+        - "\U0001F1EF\U0001F1F5日本｜SBV6｜三网优化×3"
+        - "\U0001F1EF\U0001F1F5日本01｜三网优化｜A"
+        - "\U0001F1EF\U0001F1F5日本01｜移联优化｜B"
+        - "\U0001F1EF\U0001F1F5日本02｜三网优化｜A"
+        - "\U0001F1EF\U0001F1F5日本02｜移联优化｜B"
+        - "\U0001F1EF\U0001F1F5日本03｜三网优化｜B"
+        - "\U0001F1EF\U0001F1F5日本04｜三网优化｜B"
+        - "\U0001F1EF\U0001F1F5日本03｜移联优化｜B"
+        - "\U0001F1EF\U0001F1F5日本03｜移联优化｜A"
+        - "\U0001F1EF\U0001F1F5日本04｜移联优化｜B"
+        - "\U0001F1EF\U0001F1F5日本04｜移联优化｜A"
+        - "\U0001F1F8\U0001F1EC新加坡01｜三网优化｜A"
+        - "\U0001F1F8\U0001F1EC新加坡01｜移联优化｜B"
+        - "\U0001F1F8\U0001F1EC新加坡02｜三网优化｜B"
+        - "\U0001F1F8\U0001F1EC新加坡02｜移联优化｜B"
+        - "\U0001F1F8\U0001F1EC新加坡02｜移联优化｜A"
+        - "\U0001F1FA\U0001F1F8美国｜SBV6｜三网优化×3"
+        - "\U0001F1FA\U0001F1F8美国01｜三网优化"
+        - "\U0001F1FA\U0001F1F8美国01｜三网优化｜A"
+        - "\U0001F1FA\U0001F1F8美国02｜三网优化"
+        - "\U0001F1FA\U0001F1F8美国02｜三网优化｜A"
+        - "\U0001F1FA\U0001F1F8美国03｜三网优化"
+        - "\U0001F1FA\U0001F1F8美国03｜三网优化｜A"
+        - "\U0001F1FA\U0001F1F8美国04｜三网优化｜B"
+        - "\U0001F1FA\U0001F1F8美国05｜三网优化｜B"
+        - "\U0001F1FA\U0001F1F8美国06｜三网优化｜B"
+        - "\U0001F1FA\U0001F1F8美国04｜移联优化｜B"
+        - "\U0001F1FA\U0001F1F8美国04｜移联优化｜A"
+        - "\U0001F1FA\U0001F1F8美国05｜移联优化｜B"
+        - "\U0001F1FA\U0001F1F8美国05｜移联优化｜A"
+        - "\U0001F1FA\U0001F1F8美国06｜移联优化｜B"
+        - "\U0001F1FA\U0001F1F8美国06｜移联优化｜A"
+        - "\U0001F1E9\U0001F1EA德国01｜三网优化"
+        - "\U0001F1E9\U0001F1EA德国01｜三网优化｜A"
+        - "\U0001F1E9\U0001F1EA德国02｜三网优化｜B"
+        - "\U0001F1E9\U0001F1EA德国02｜移联优化｜B"
+        - "\U0001F1E9\U0001F1EA德国02｜移联优化｜A"
+        - "\U0001F1EC\U0001F1E7英国01｜三网优化"
+        - "\U0001F1EC\U0001F1E7英国01｜三网优化｜A"
+        - "\U0001F1EC\U0001F1E7英国02｜移联优化｜B"
+        - "\U0001F1EC\U0001F1E7英国02｜移联优化｜A"
+        - "\U0001F1E6\U0001F1FA澳大利亚01｜三网优化"
+        - "\U0001F1E6\U0001F1FA澳大利亚01｜三网优化｜A"
+        - "\U0001F1E6\U0001F1FA澳大利亚02｜三网优化｜B"
+        - "\U0001F1E7\U0001F1F7巴西01｜三网优化"
+        - "\U0001F1E7\U0001F1F7巴西01｜三网优化｜A"
+        - "\U0001F1E7\U0001F1F7巴西02｜移联优化｜B"
+        - "\U0001F1E7\U0001F1F7巴西02｜移联优化｜A"
+        - "\U0001F1F3\U0001F1F1荷兰01｜三网优化×0.1"
+        - "\U0001F1F3\U0001F1F1荷兰01｜三网优化×0.1｜A"
+        - "\U0001F1F9\U0001F1F7土耳其01｜三网优化"
+        - "\U0001F1EE\U0001F1F3印度01｜三网优化"
+        - "\U0001F1EE\U0001F1F3印度01｜三网优化｜A"
+        - "\U0001F1EE\U0001F1F3印度01｜移联优化｜B"
+        - "\U0001F1EE\U0001F1F3印度01｜移联优化｜A"
+        - "\U0001F1F8\U0001F1EC新加坡04｜移联优化｜B"
+      type: select
+    - expected-status: 204
+      interval: 300
+      name: 自动选择
+      proxies:
+        - 剩余流量：200 GB
+        - 距离下次重置剩余：31 天
+        - 套餐到期：2027-01-28
+        - ⚠️节点不通请发工单
+        - "\U0001F4E2 高倍率节点请发工单申请"
+        - ⚠️节点频繁故障请发工单
+        - "\U0001F4E3 TG频道｜@nvenix"
+        - "海外集中站"
+        - "\U0001F1ED\U0001F1F0香港｜SBV6｜三网优化×3"
+        - "\U0001F1ED\U0001F1F0香港01｜三网优化×0.5"
+        - "\U0001F1ED\U0001F1F0香港02｜三网优化×0.5"
+        - "\U0001F1ED\U0001F1F0香港03｜三网优化×0.5"
+        - "\U0001F1ED\U0001F1F0香港04｜三网优化×0.5｜B"
+        - "\U0001F1ED\U0001F1F0香港05｜三网优化×0.5｜B"
+        - "\U0001F1ED\U0001F1F0香港06｜三网优化×0.5｜B"
+        - "\U0001F1ED\U0001F1F0香港04｜移联优化×0.5｜B"
+        - "\U0001F1ED\U0001F1F0香港05｜移联优化×0.5｜B"
+        - "\U0001F1ED\U0001F1F0香港06｜移联优化×0.5｜B"
+        - "\U0001F1F2\U0001F1F4澳门｜SBV6｜三网优化×3"
+        - 澳门｜v6×0.5｜B
+        - "\U0001F1F2\U0001F1F4澳门01｜移动优化×0.1｜A"
+        - "\U0001F1F2\U0001F1F4澳门02｜三网优化×0.5"
+        - "\U0001F1F2\U0001F1F4澳门02｜三网优化×0.5｜A"
+        - "\U0001F1F2\U0001F1F4澳门03｜三网优化×0.5｜B"
+        - "\U0001F1F2\U0001F1F4澳门03｜移联优化×0.5｜B"
+        - "\U0001F1F2\U0001F1F4澳门03｜移联优化×0.5｜A"
+        - "\U0001F1F9\U0001F1FC台湾01｜三网优化"
+        - "\U0001F1F9\U0001F1FC台湾01｜三网优化｜A"
+        - "\U0001F1F9\U0001F1FC台湾02｜三网优化"
+        - "\U0001F1F9\U0001F1FC台湾02｜三网优化｜A"
+        - "\U0001F1F9\U0001F1FC台湾03｜三网优化｜B"
+        - "\U0001F1F9\U0001F1FC台湾04｜三网优化｜B"
+        - "\U0001F1F9\U0001F1FC台湾03｜移联优化｜B"
+        - "\U0001F1F9\U0001F1FC台湾03｜移联优化｜A"
+        - "\U0001F1F9\U0001F1FC台湾04｜移联优化｜B"
+        - "\U0001F1F9\U0001F1FC台湾04｜移联优化｜A"
+        - "\U0001F1EF\U0001F1F5日本｜SBV6｜三网优化×3"
+        - "\U0001F1EF\U0001F1F5日本01｜三网优化｜A"
+        - "\U0001F1EF\U0001F1F5日本01｜移联优化｜B"
+        - "\U0001F1EF\U0001F1F5日本02｜三网优化｜A"
+        - "\U0001F1EF\U0001F1F5日本02｜移联优化｜B"
+        - "\U0001F1EF\U0001F1F5日本03｜三网优化｜B"
+        - "\U0001F1EF\U0001F1F5日本04｜三网优化｜B"
+        - "\U0001F1EF\U0001F1F5日本03｜移联优化｜B"
+        - "\U0001F1EF\U0001F1F5日本03｜移联优化｜A"
+        - "\U0001F1EF\U0001F1F5日本04｜移联优化｜B"
+        - "\U0001F1EF\U0001F1F5日本04｜移联优化｜A"
+        - "\U0001F1F8\U0001F1EC新加坡01｜三网优化｜A"
+        - "\U0001F1F8\U0001F1EC新加坡01｜移联优化｜B"
+        - "\U0001F1F8\U0001F1EC新加坡02｜三网优化｜B"
+        - "\U0001F1F8\U0001F1EC新加坡02｜移联优化｜B"
+        - "\U0001F1F8\U0001F1EC新加坡02｜移联优化｜A"
+        - "\U0001F1FA\U0001F1F8美国｜SBV6｜三网优化×3"
+        - "\U0001F1FA\U0001F1F8美国01｜三网优化"
+        - "\U0001F1FA\U0001F1F8美国01｜三网优化｜A"
+        - "\U0001F1FA\U0001F1F8美国02｜三网优化"
+        - "\U0001F1FA\U0001F1F8美国02｜三网优化｜A"
+        - "\U0001F1FA\U0001F1F8美国03｜三网优化"
+        - "\U0001F1FA\U0001F1F8美国03｜三网优化｜A"
+        - "\U0001F1FA\U0001F1F8美国04｜三网优化｜B"
+        - "\U0001F1FA\U0001F1F8美国05｜三网优化｜B"
+        - "\U0001F1FA\U0001F1F8美国06｜三网优化｜B"
+        - "\U0001F1FA\U0001F1F8美国04｜移联优化｜B"
+        - "\U0001F1FA\U0001F1F8美国04｜移联优化｜A"
+        - "\U0001F1FA\U0001F1F8美国05｜移联优化｜B"
+        - "\U0001F1FA\U0001F1F8美国05｜移联优化｜A"
+        - "\U0001F1FA\U0001F1F8美国06｜移联优化｜B"
+        - "\U0001F1FA\U0001F1F8美国06｜移联优化｜A"
+        - "\U0001F1E9\U0001F1EA德国01｜三网优化"
+        - "\U0001F1E9\U0001F1EA德国01｜三网优化｜A"
+        - "\U0001F1E9\U0001F1EA德国02｜三网优化｜B"
+        - "\U0001F1E9\U0001F1EA德国02｜移联优化｜B"
+        - "\U0001F1E9\U0001F1EA德国02｜移联优化｜A"
+        - "\U0001F1EC\U0001F1E7英国01｜三网优化"
+        - "\U0001F1EC\U0001F1E7英国01｜三网优化｜A"
+        - "\U0001F1EC\U0001F1E7英国02｜移联优化｜B"
+        - "\U0001F1EC\U0001F1E7英国02｜移联优化｜A"
+        - "\U0001F1E6\U0001F1FA澳大利亚01｜三网优化"
+        - "\U0001F1E6\U0001F1FA澳大利亚01｜三网优化｜A"
+        - "\U0001F1E6\U0001F1FA澳大利亚02｜三网优化｜B"
+        - "\U0001F1E7\U0001F1F7巴西01｜三网优化"
+        - "\U0001F1E7\U0001F1F7巴西01｜三网优化｜A"
+        - "\U0001F1E7\U0001F1F7巴西02｜移联优化｜B"
+        - "\U0001F1E7\U0001F1F7巴西02｜移联优化｜A"
+        - "\U0001F1F3\U0001F1F1荷兰01｜三网优化×0.1"
+        - "\U0001F1F3\U0001F1F1荷兰01｜三网优化×0.1｜A"
+        - "\U0001F1F9\U0001F1F7土耳其01｜三网优化"
+        - "\U0001F1EE\U0001F1F3印度01｜三网优化"
+        - "\U0001F1EE\U0001F1F3印度01｜三网优化｜A"
+        - "\U0001F1EE\U0001F1F3印度01｜移联优化｜B"
+        - "\U0001F1EE\U0001F1F3印度01｜移联优化｜A"
+        - "\U0001F1F8\U0001F1EC新加坡04｜移联优化｜B"
+      timeout: 5000
+      tolerance: 50
+      type: url-test
+      url: https://www.gstatic.com/generate_204
+    - expected-status: 204
+      interval: 300
+      name: 故障转移
+      proxies:
+        - 剩余流量：200 GB
+        - 距离下次重置剩余：31 天
+        - 套餐到期：2027-01-28
+        - ⚠️节点不通请发工单
+        - "\U0001F4E2 高倍率节点请发工单申请"
+        - ⚠️节点频繁故障请发工单
+        - "\U0001F4E3 TG频道｜@nvenix"
+        - "海外集中站"
+        - "\U0001F1ED\U0001F1F0香港｜SBV6｜三网优化×3"
+        - "\U0001F1ED\U0001F1F0香港01｜三网优化×0.5"
+        - "\U0001F1ED\U0001F1F0香港02｜三网优化×0.5"
+        - "\U0001F1ED\U0001F1F0香港03｜三网优化×0.5"
+        - "\U0001F1ED\U0001F1F0香港04｜三网优化×0.5｜B"
+        - "\U0001F1ED\U0001F1F0香港05｜三网优化×0.5｜B"
+        - "\U0001F1ED\U0001F1F0香港06｜三网优化×0.5｜B"
+        - "\U0001F1ED\U0001F1F0香港04｜移联优化×0.5｜B"
+        - "\U0001F1ED\U0001F1F0香港05｜移联优化×0.5｜B"
+        - "\U0001F1ED\U0001F1F0香港06｜移联优化×0.5｜B"
+        - "\U0001F1F2\U0001F1F4澳门｜SBV6｜三网优化×3"
+        - 澳门｜v6×0.5｜B
+        - "\U0001F1F2\U0001F1F4澳门01｜移动优化×0.1｜A"
+        - "\U0001F1F2\U0001F1F4澳门02｜三网优化×0.5"
+        - "\U0001F1F2\U0001F1F4澳门02｜三网优化×0.5｜A"
+        - "\U0001F1F2\U0001F1F4澳门03｜三网优化×0.5｜B"
+        - "\U0001F1F2\U0001F1F4澳门03｜移联优化×0.5｜B"
+        - "\U0001F1F2\U0001F1F4澳门03｜移联优化×0.5｜A"
+        - "\U0001F1F9\U0001F1FC台湾01｜三网优化"
+        - "\U0001F1F9\U0001F1FC台湾01｜三网优化｜A"
+        - "\U0001F1F9\U0001F1FC台湾02｜三网优化"
+        - "\U0001F1F9\U0001F1FC台湾02｜三网优化｜A"
+        - "\U0001F1F9\U0001F1FC台湾03｜三网优化｜B"
+        - "\U0001F1F9\U0001F1FC台湾04｜三网优化｜B"
+        - "\U0001F1F9\U0001F1FC台湾03｜移联优化｜B"
+        - "\U0001F1F9\U0001F1FC台湾03｜移联优化｜A"
+        - "\U0001F1F9\U0001F1FC台湾04｜移联优化｜B"
+        - "\U0001F1F9\U0001F1FC台湾04｜移联优化｜A"
+        - "\U0001F1EF\U0001F1F5日本｜SBV6｜三网优化×3"
+        - "\U0001F1EF\U0001F1F5日本01｜三网优化｜A"
+        - "\U0001F1EF\U0001F1F5日本01｜移联优化｜B"
+        - "\U0001F1EF\U0001F1F5日本02｜三网优化｜A"
+        - "\U0001F1EF\U0001F1F5日本02｜移联优化｜B"
+        - "\U0001F1EF\U0001F1F5日本03｜三网优化｜B"
+        - "\U0001F1EF\U0001F1F5日本04｜三网优化｜B"
+        - "\U0001F1EF\U0001F1F5日本03｜移联优化｜B"
+        - "\U0001F1EF\U0001F1F5日本03｜移联优化｜A"
+        - "\U0001F1EF\U0001F1F5日本04｜移联优化｜B"
+        - "\U0001F1EF\U0001F1F5日本04｜移联优化｜A"
+        - "\U0001F1F8\U0001F1EC新加坡01｜三网优化｜A"
+        - "\U0001F1F8\U0001F1EC新加坡01｜移联优化｜B"
+        - "\U0001F1F8\U0001F1EC新加坡02｜三网优化｜B"
+        - "\U0001F1F8\U0001F1EC新加坡02｜移联优化｜B"
+        - "\U0001F1F8\U0001F1EC新加坡02｜移联优化｜A"
+        - "\U0001F1FA\U0001F1F8美国｜SBV6｜三网优化×3"
+        - "\U0001F1FA\U0001F1F8美国01｜三网优化"
+        - "\U0001F1FA\U0001F1F8美国01｜三网优化｜A"
+        - "\U0001F1FA\U0001F1F8美国02｜三网优化"
+        - "\U0001F1FA\U0001F1F8美国02｜三网优化｜A"
+        - "\U0001F1FA\U0001F1F8美国03｜三网优化"
+        - "\U0001F1FA\U0001F1F8美国03｜三网优化｜A"
+        - "\U0001F1FA\U0001F1F8美国04｜三网优化｜B"
+        - "\U0001F1FA\U0001F1F8美国05｜三网优化｜B"
+        - "\U0001F1FA\U0001F1F8美国06｜三网优化｜B"
+        - "\U0001F1FA\U0001F1F8美国04｜移联优化｜B"
+        - "\U0001F1FA\U0001F1F8美国04｜移联优化｜A"
+        - "\U0001F1FA\U0001F1F8美国05｜移联优化｜B"
+        - "\U0001F1FA\U0001F1F8美国05｜移联优化｜A"
+        - "\U0001F1FA\U0001F1F8美国06｜移联优化｜B"
+        - "\U0001F1FA\U0001F1F8美国06｜移联优化｜A"
+        - "\U0001F1E9\U0001F1EA德国01｜三网优化"
+        - "\U0001F1E9\U0001F1EA德国01｜三网优化｜A"
+        - "\U0001F1E9\U0001F1EA德国02｜三网优化｜B"
+        - "\U0001F1E9\U0001F1EA德国02｜移联优化｜B"
+        - "\U0001F1E9\U0001F1EA德国02｜移联优化｜A"
+        - "\U0001F1EC\U0001F1E7英国01｜三网优化"
+        - "\U0001F1EC\U0001F1E7英国01｜三网优化｜A"
+        - "\U0001F1EC\U0001F1E7英国02｜移联优化｜B"
+        - "\U0001F1EC\U0001F1E7英国02｜移联优化｜A"
+        - "\U0001F1E6\U0001F1FA澳大利亚01｜三网优化"
+        - "\U0001F1E6\U0001F1FA澳大利亚01｜三网优化｜A"
+        - "\U0001F1E6\U0001F1FA澳大利亚02｜三网优化｜B"
+        - "\U0001F1E7\U0001F1F7巴西01｜三网优化"
+        - "\U0001F1E7\U0001F1F7巴西01｜三网优化｜A"
+        - "\U0001F1E7\U0001F1F7巴西02｜移联优化｜B"
+        - "\U0001F1E7\U0001F1F7巴西02｜移联优化｜A"
+        - "\U0001F1F3\U0001F1F1荷兰01｜三网优化×0.1"
+        - "\U0001F1F3\U0001F1F1荷兰01｜三网优化×0.1｜A"
+        - "\U0001F1F9\U0001F1F7土耳其01｜三网优化"
+        - "\U0001F1EE\U0001F1F3印度01｜三网优化"
+        - "\U0001F1EE\U0001F1F3印度01｜三网优化｜A"
+        - "\U0001F1EE\U0001F1F3印度01｜移联优化｜B"
+        - "\U0001F1EE\U0001F1F3印度01｜移联优化｜A"
+        - "\U0001F1F8\U0001F1EC新加坡04｜移联优化｜B"
+      timeout: 5000
+      type: fallback
+      url: https://www.gstatic.com/generate_204
+rules:
+    - DOMAIN,td.nvenix.shop,DIRECT
+    - DOMAIN,www.nvenix.shop,自动选择
+    - DOMAIN,www.nvenix.top,自动选择
+    - DOMAIN-KEYWORD,admarvel,REJECT
+    - DOMAIN-KEYWORD,admaster,REJECT
+    - DOMAIN-KEYWORD,adsage,REJECT
+    - DOMAIN-KEYWORD,adsmogo,REJECT
+    - DOMAIN-KEYWORD,adsrvmedia,REJECT
+    - DOMAIN-KEYWORD,adwords,REJECT
+    - DOMAIN-KEYWORD,adservice,REJECT
+    - DOMAIN-KEYWORD,domob,REJECT
+    - DOMAIN-KEYWORD,duomeng,REJECT
+    - DOMAIN-KEYWORD,dwtrack,REJECT
+    - DOMAIN-KEYWORD,guanggao,REJECT
+    - DOMAIN-KEYWORD,lianmeng,REJECT
+    - DOMAIN-KEYWORD,omgmta,REJECT
+    - DOMAIN-KEYWORD,openx,REJECT
+    - DOMAIN-KEYWORD,partnerad,REJECT
+    - DOMAIN-KEYWORD,supersonicads,REJECT
+    - DOMAIN-KEYWORD,umeng,REJECT
+    - DOMAIN-KEYWORD,zjtoolbar,REJECT
+    - DOMAIN-SUFFIX,appsflyer.com,REJECT
+    - DOMAIN-SUFFIX,doubleclick.net,REJECT
+    - DOMAIN-SUFFIX,mmstat.com,REJECT
+    - DOMAIN-SUFFIX,local,DIRECT
+    - DOMAIN-SUFFIX,localhost,DIRECT
+    - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+    - IP-CIDR,17.0.0.0/8,DIRECT,no-resolve
+    - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+    - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+    - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+    - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+    - IP-CIDR,198.18.0.0/16,DIRECT,no-resolve
+    - IP-CIDR,224.0.0.0/4,DIRECT,no-resolve
+    - IP-CIDR6,::1/128,DIRECT,no-resolve
+    - IP-CIDR6,fc00::/7,DIRECT,no-resolve
+    - IP-CIDR6,fe80::/10,DIRECT,no-resolve
+    - DOMAIN-SUFFIX,apps.apple.com,海外集中
+    - DOMAIN-SUFFIX,itunes.apple.com,海外集中
+    - DOMAIN-SUFFIX,blobstore.apple.com,海外集中
+    - DOMAIN,safebrowsing.urlsec.qq.com,DIRECT
+    - DOMAIN-SUFFIX,apple.com,DIRECT
+    - DOMAIN-SUFFIX,apple-cloudkit.com,DIRECT
+    - DOMAIN-SUFFIX,icloud.com,DIRECT
+    - DOMAIN-SUFFIX,icloud-content.com,DIRECT
+    - DOMAIN-SUFFIX,mzstatic.com,DIRECT
+    - DOMAIN-SUFFIX,aaplimg.com,DIRECT
+    - DOMAIN-SUFFIX,cdn-apple.com,DIRECT
+    - DOMAIN-SUFFIX,akadns.net,DIRECT
+    - DOMAIN-KEYWORD,baidu,DIRECT
+    - DOMAIN-KEYWORD,alibaba,DIRECT
+    - DOMAIN-KEYWORD,alicdn,DIRECT
+    - DOMAIN-KEYWORD,alipay,DIRECT
+    - DOMAIN-KEYWORD,taobao,DIRECT
+    - DOMAIN-KEYWORD,tencent,DIRECT
+    - DOMAIN-KEYWORD,bilibili,DIRECT
+    - DOMAIN-KEYWORD,weibo,DIRECT
+    - DOMAIN-KEYWORD,douyin,DIRECT
+    - DOMAIN-KEYWORD,bytedance,DIRECT
+    - DOMAIN-KEYWORD,xiaomi,DIRECT
+    - DOMAIN-KEYWORD,huawei,DIRECT
+    - DOMAIN-KEYWORD,netease,DIRECT
+    - DOMAIN-KEYWORD,meituan,DIRECT
+    - DOMAIN-KEYWORD,pinduoduo,DIRECT
+    - DOMAIN-KEYWORD,kuaishou,DIRECT
+    - DOMAIN-KEYWORD,jingdong,DIRECT
+    - DOMAIN-KEYWORD,officecdn,DIRECT
+    - DOMAIN-SUFFIX,qq.com,DIRECT
+    - DOMAIN-SUFFIX,weixin.com,DIRECT
+    - DOMAIN-SUFFIX,wechat.com,DIRECT
+    - DOMAIN-SUFFIX,gtimg.com,DIRECT
+    - DOMAIN-SUFFIX,qcloud.com,DIRECT
+    - DOMAIN-SUFFIX,myqcloud.com,DIRECT
+    - DOMAIN-SUFFIX,qpic.cn,DIRECT
+    - DOMAIN-SUFFIX,tenpay.com,DIRECT
+    - DOMAIN-SUFFIX,tmall.com,DIRECT
+    - DOMAIN-SUFFIX,jd.com,DIRECT
+    - DOMAIN-SUFFIX,360buyimg.com,DIRECT
+    - DOMAIN-SUFFIX,iqiyi.com,DIRECT
+    - DOMAIN-SUFFIX,youku.com,DIRECT
+    - DOMAIN-SUFFIX,ykimg.com,DIRECT
+    - DOMAIN-SUFFIX,tudou.com,DIRECT
+    - DOMAIN-SUFFIX,acfun.tv,DIRECT
+    - DOMAIN-SUFFIX,hdslb.com,DIRECT
+    - DOMAIN-SUFFIX,sohu.com,DIRECT
+    - DOMAIN-SUFFIX,sogou.com,DIRECT
+    - DOMAIN-SUFFIX,zhihu.com,DIRECT
+    - DOMAIN-SUFFIX,zhimg.com,DIRECT
+    - DOMAIN-SUFFIX,douban.com,DIRECT
+    - DOMAIN-SUFFIX,doubanio.com,DIRECT
+    - DOMAIN-SUFFIX,163.com,DIRECT
+    - DOMAIN-SUFFIX,126.com,DIRECT
+    - DOMAIN-SUFFIX,126.net,DIRECT
+    - DOMAIN-SUFFIX,127.net,DIRECT
+    - DOMAIN-SUFFIX,yeah.net,DIRECT
+    - DOMAIN-SUFFIX,sina.com,DIRECT
+    - DOMAIN-SUFFIX,sinaimg.cn,DIRECT
+    - DOMAIN-SUFFIX,ximalaya.com,DIRECT
+    - DOMAIN-SUFFIX,xmcdn.com,DIRECT
+    - DOMAIN-SUFFIX,csdn.net,DIRECT
+    - DOMAIN-SUFFIX,gitee.com,DIRECT
+    - DOMAIN-SUFFIX,jianshu.com,DIRECT
+    - DOMAIN-SUFFIX,cnblogs.com,DIRECT
+    - DOMAIN-SUFFIX,oschina.net,DIRECT
+    - DOMAIN-SUFFIX,ele.me,DIRECT
+    - DOMAIN-SUFFIX,ctrip.com,DIRECT
+    - DOMAIN-SUFFIX,suning.com,DIRECT
+    - DOMAIN-SUFFIX,dianping.com,DIRECT
+    - DOMAIN-SUFFIX,amap.com,DIRECT
+    - DOMAIN-SUFFIX,autonavi.com,DIRECT
+    - DOMAIN-SUFFIX,mi.com,DIRECT
+    - DOMAIN-SUFFIX,miui.com,DIRECT
+    - DOMAIN-SUFFIX,ifeng.com,DIRECT
+    - DOMAIN-SUFFIX,youdao.com,DIRECT
+    - DOMAIN-SUFFIX,iciba.com,DIRECT
+    - DOMAIN-SUFFIX,xunlei.com,DIRECT
+    - DOMAIN-SUFFIX,smzdm.com,DIRECT
+    - DOMAIN-SUFFIX,sspai.com,DIRECT
+    - DOMAIN-SUFFIX,36kr.com,DIRECT
+    - DOMAIN-SUFFIX,speedtest.net,DIRECT
+    - DOMAIN-SUFFIX,microsoft.com,DIRECT
+    - DOMAIN-SUFFIX,microsoftonline.com,DIRECT
+    - DOMAIN-SUFFIX,office.com,DIRECT
+    - DOMAIN-SUFFIX,office365.com,DIRECT
+    - DOMAIN-SUFFIX,windows.com,DIRECT
+    - DOMAIN-SUFFIX,windowsupdate.com,DIRECT
+    - DOMAIN-SUFFIX,live.com,DIRECT
+    - DOMAIN-SUFFIX,msn.com,DIRECT
+    - DOMAIN-SUFFIX,cn,DIRECT
+    - DOMAIN-KEYWORD,-cn,DIRECT
+    - DOMAIN-KEYWORD,google,海外集中
+    - DOMAIN-KEYWORD,gmail,海外集中
+    - DOMAIN-KEYWORD,youtube,海外集中
+    - DOMAIN-KEYWORD,facebook,海外集中
+    - DOMAIN-KEYWORD,twitter,海外集中
+    - DOMAIN-KEYWORD,instagram,海外集中
+    - DOMAIN-KEYWORD,whatsapp,海外集中
+    - DOMAIN-KEYWORD,telegram,海外集中
+    - DOMAIN-KEYWORD,github,海外集中
+    - DOMAIN-KEYWORD,blogspot,海外集中
+    - DOMAIN-KEYWORD,dropbox,海外集中
+    - DOMAIN-KEYWORD,wikipedia,海外集中
+    - DOMAIN-KEYWORD,pinterest,海外集中
+    - DOMAIN-KEYWORD,discord,海外集中
+    - DOMAIN-KEYWORD,openai,海外集中
+    - DOMAIN-KEYWORD,anthropic,海外集中
+    - DOMAIN-KEYWORD,netflix,海外集中
+    - DOMAIN-KEYWORD,spotify,海外集中
+    - DOMAIN-KEYWORD,amazon,海外集中
+    - DOMAIN-SUFFIX,t.co,海外集中
+    - DOMAIN-SUFFIX,x.com,海外集中
+    - DOMAIN-SUFFIX,twimg.com,海外集中
+    - DOMAIN-SUFFIX,fb.me,海外集中
+    - DOMAIN-SUFFIX,fbcdn.net,海外集中
+    - DOMAIN-SUFFIX,youtu.be,海外集中
+    - DOMAIN-SUFFIX,ytimg.com,海外集中
+    - DOMAIN-SUFFIX,gstatic.com,海外集中
+    - DOMAIN-SUFFIX,ggpht.com,海外集中
+    - DOMAIN-SUFFIX,googlevideo.com,海外集中
+    - DOMAIN-SUFFIX,v2ex.com,海外集中
+    - DOMAIN-SUFFIX,medium.com,海外集中
+    - DOMAIN-SUFFIX,reddit.com,海外集中
+    - DOMAIN-SUFFIX,redd.it,海外集中
+    - DOMAIN-SUFFIX,imgur.com,海外集中
+    - DOMAIN-SUFFIX,pixiv.net,海外集中
+    - DOMAIN-SUFFIX,nytimes.com,海外集中
+    - DOMAIN-SUFFIX,nyt.com,海外集中
+    - DOMAIN-SUFFIX,bbc.com,海外集中
+    - DOMAIN-SUFFIX,bbc.co.uk,海外集中
+    - DOMAIN-SUFFIX,steamcommunity.com,海外集中
+    - DOMAIN-SUFFIX,twitch.tv,海外集中
+    - DOMAIN-SUFFIX,vimeo.com,海外集中
+    - DOMAIN-SUFFIX,tumblr.com,海外集中
+    - DOMAIN-SUFFIX,linkedin.com,海外集中
+    - DOMAIN-SUFFIX,licdn.com,海外集中
+    - DOMAIN-SUFFIX,mega.nz,海外集中
+    - DOMAIN-SUFFIX,archive.org,海外集中
+    - DOMAIN-SUFFIX,wikimedia.org,海外集中
+    - DOMAIN-SUFFIX,soundcloud.com,海外集中
+    - IP-CIDR,91.108.4.0/22,海外集中,no-resolve
+    - IP-CIDR,91.108.8.0/21,海外集中,no-resolve
+    - IP-CIDR,91.108.12.0/22,海外集中,no-resolve
+    - IP-CIDR,91.108.16.0/22,海外集中,no-resolve
+    - IP-CIDR,91.108.56.0/22,海外集中,no-resolve
+    - IP-CIDR,149.154.160.0/20,海外集中,no-resolve
+    - IP-CIDR6,2001:67c:4e8::/48,海外集中,no-resolve
+    - IP-CIDR6,2001:b28:f23d::/48,海外集中,no-resolve
+    - IP-CIDR6,2001:b28:f23f::/48,海外集中,no-resolve
+    - GEOIP,CN,DIRECT
+    - MATCH,海外集中
+tcp-concurrent: true
+unified-delay: true
